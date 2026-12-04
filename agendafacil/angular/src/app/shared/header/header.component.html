@@ -1,0 +1,26 @@
+<header>
+  <div class="logo">
+    <span class="logo-icon">✂</span>
+    <span class="logo-text">Barbearia Ramon</span>
+  </div>
+  <nav aria-label="Navegação principal">
+    <ul>
+      @if (auth.user(); as user) {
+        <li><a routerLink="/paginaprincipal" routerLinkActive="active">Início</a></li>
+        <li><a routerLink="/agendamentos" routerLinkActive="active">Agendamentos</a></li>
+        @if (user.role !== 'barbeiro') {
+          <li><a routerLink="/meus-agendamentos" routerLinkActive="active">Meus Agendamentos</a></li>
+        }
+        @if (user.role === 'barbeiro') {
+          <li><a routerLink="/barbeiro" routerLinkActive="active">Barbeiro</a></li>
+        }
+        <li><a routerLink="/sobrenos" routerLinkActive="active">Sobre Nós</a></li>
+        <li><button type="button" class="logout-button" (click)="logout()">Sair</button></li>
+      } @else {
+        <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
+        <li><a routerLink="/cadastro" routerLinkActive="active">Cadastro</a></li>
+        <li><a routerLink="/sobrenos" routerLinkActive="active">Sobre Nós</a></li>
+      }
+    </ul>
+  </nav>
+</header>

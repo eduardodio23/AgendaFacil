@@ -1,0 +1,27 @@
+{
+  "name": "agendafacil",
+  "root": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular",
+  "modules": {
+    "client": {
+      "/polyfills.js": "e854a9316eeca87925f916ec1628ef3326c991b7",
+      "/init-compiler.js": "9b10e6613a583ceddecfdaf983ef300df8c622d0",
+      "/init-testbed.js": "fe06f455fd08e0e4700f2aaffed7fd892052c5ba",
+      "/chunk-CGZBV6BD.js": "8e96f182f5c1fdea399733e6f4ed9e40a28dc613",
+      "/vitest-mock-patch.js": "62f425529ded2ec9ff61e60c4d9562918c8f7b3c",
+      "/src/app/core/utils/form-rules.spec.ts": "9225f2c00812663dbf7c3cfd42218e315549160c",
+      "/src/app/core/services/auth.service.spec.ts": "a4f408601c97808ca5ae394e7db72dd0a284b70b",
+      "/src/app/core/utils/booking-rules.spec.ts": "08f5377a95dcf3decd7aa0d76b3481bc4dfa95f8"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/zone.js/fesm2015/zone.js": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular/node_modules/zone.js/fesm2015/zone.js",
+      "/node_modules/zone.js/fesm2015/zone-testing.js": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular/node_modules/zone.js/fesm2015/zone-testing.js",
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular/node_modules/@angular/common/fesm2022/common.mjs"
+    }
+  }
+}

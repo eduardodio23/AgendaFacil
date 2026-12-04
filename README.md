@@ -30,6 +30,31 @@ npm run dev
 Acesse: http://localhost:5173
 # AgendaFácil
 
+## Frontend Angular (migração React → Angular)
+
+O frontend Angular está em `agendafacil/angular`; o frontend React permanece em `agendafacil` como referência e fallback até a validação do novo app.
+
+Para desenvolvimento local, entre em `agendafacil/angular`, instale as dependências com `npm install` e inicie com `npm start` (servidor em `http://localhost:4200`). Para validar, rode `npm test` e `npm run build`. Configure a URL da API em `agendafacil/angular/src/environments/environment.ts` e `environment.production.ts` antes de executar contra backend local/remoto e publicar.
+
+### Checklist de paridade React → Angular
+
+- [x] Redirect `/` e fallback para `/login`.
+- [x] Login, persistência de sessão na chave existente, logout e redirecionamento por perfil.
+- [x] Cadastro com formatação de telefone/CPF, restrição de domínio de e-mail, senha mínima e modal de sucesso.
+- [x] Recuperação de senha e reset com validação do token.
+- [x] Página principal com horários, chamada por perfil e resumo dos três próximos agendamentos retornados.
+- [x] Agendamento: serviços/profissional, datas/horários, disponibilidade, atendimento extra, resumo, telefone e confirmação.
+- [x] Meus agendamentos: lista, edição de serviço/observações e cancelamento.
+- [x] Painel do barbeiro: agenda semanal, cancelamento, faturamento e totais semanal/mensal.
+- [x] Sobre Nós, cabeçalho, navegação por perfil e rodapé.
+- [x] Rotas protegidas por autenticação e perfil de barbeiro; modelos e serviços de API tipados.
+- [x] Testes automatizados iniciais para as regras de formulário, horários/catálogo e sessão.
+- [x] Smoke test visual/navegação em desktop para Login, Cadastro, Sobre Nós, redirect sem sessão e redirecionamento de perfil cliente tentando acessar `/barbeiro`.
+- [ ] Conferir todas as telas em resoluções mobile e fluxos reais com API/banco/e-mail configurados.
+- [ ] Definir raiz de build/deploy do frontend como `agendafacil/angular` e configurar a URL de produção da API.
+
+O checklist marca funcionalidades implementadas e smoke tests efetivamente executados; testes integrados dependem do backend/API disponível. Não foi possível validar chamadas reais porque o backend local não estava rodando durante a conferência.
+
 Sistema de agendamento online para barbearias. Interface em React (Vite) e API em Node.js/Express; o banco de dados usa MySQL.
 
 **Status de hospedagem:**

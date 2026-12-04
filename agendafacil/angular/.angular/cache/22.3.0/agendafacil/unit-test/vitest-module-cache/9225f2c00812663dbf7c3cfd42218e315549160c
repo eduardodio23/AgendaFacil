@@ -1,0 +1,66 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/vitest/dist/index.js", {"importedNames":["describe","expect","it"]});
+
+// src/app/core/utils/form-rules.spec.ts
+
+// src/app/core/utils/form-rules.ts
+var ALLOWED_EMAIL_DOMAINS = [
+	"gmail.com",
+	"hotmail.com",
+	"outlook.com",
+	"icloud.com",
+	"yahoo.com",
+	"mail.com",
+	"protonmail.com",
+	"aol.com",
+	"terra.com.br",
+	"uol.com.br",
+	"ig.com.br",
+	"globo.com",
+	"live.com",
+	"msn.com",
+	"ymail.com"
+];
+function formatPhone(value) {
+	const digits = value.replace(/\D/g, "").slice(0, 11);
+	return digits.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{5})(\d)/, "$1-$2");
+}
+function formatCpf(value) {
+	const digits = value.replace(/\D/g, "").slice(0, 11);
+	return digits.replace(/^(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+}
+function isAllowedEmail(email) {
+	const domain = email.split("@")[1]?.toLowerCase();
+	return domain !== void 0 && ALLOWED_EMAIL_DOMAINS.includes(domain);
+}
+function isValidBirthMonth(dateString) {
+	if (!dateString) {
+		return true;
+	};
+	const month = new Date(dateString).getMonth() + 1;
+	return month <= 12;
+}
+// src/app/core/utils/form-rules.spec.ts
+(0,__vite_ssr_import_1__.describe)("form rules", () => {
+	(0,__vite_ssr_import_1__.it)("formats Brazilian phone numbers and limits them to 11 digits", () => {
+		(0,__vite_ssr_import_1__.expect)(formatPhone("11987654321")).toBe("(11) 98765-4321");
+		(0,__vite_ssr_import_1__.expect)(formatPhone("1198765432199")).toBe("(11) 98765-4321");
+	});
+	(0,__vite_ssr_import_1__.it)("formats CPF and limits it to 11 digits", () => {
+		(0,__vite_ssr_import_1__.expect)(formatCpf("12345678901")).toBe("123.456.789-01");
+		(0,__vite_ssr_import_1__.expect)(formatCpf("123456789012")).toBe("123.456.789-01");
+	});
+	(0,__vite_ssr_import_1__.it)("accepts only configured email domains", () => {
+		(0,__vite_ssr_import_1__.expect)(isAllowedEmail("pessoa@gmail.com")).toBe(true);
+		(0,__vite_ssr_import_1__.expect)(isAllowedEmail("pessoa@dominio-inexistente.test")).toBe(false);
+	});
+	(0,__vite_ssr_import_1__.it)("keeps the existing empty-date behavior and validates month range", () => {
+		(0,__vite_ssr_import_1__.expect)(isValidBirthMonth("")).toBe(true);
+		(0,__vite_ssr_import_1__.expect)(isValidBirthMonth("2000-12-01")).toBe(true);
+	});
+});
+//# debugId=5e6851f4-a5df-5ad8-9aa7-930630f28400
+//# sourceMappingURL=spec-app-core-utils-form-rules.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2VkdWFyL0RvY3VtZW50cy9BZ2VuZGFGYWNpbC9hZ2VuZGFmYWNpbC9hbmd1bGFyL3NyYy9hcHAvY29yZS91dGlscy9mb3JtLXJ1bGVzLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCJdLFtdLFsiNyIsIjgiXSx7fSwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy92aXRlc3QvZGlzdC9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;;;;;ACAA,IAAM,wBAA2C;CAC/C;CAAa;CAAe;CAAe;CAAc;CACzD;CAAY;CAAkB;CAAW;CAAgB;CACzD;CAAa;CAAa;CAAY;CAAW;AACnD;AAEO,SAAS,YAAY,OAAuB;CACjD,MAAM,SAAS,MAAM,QAAQ,OAAO,EAAE,EAAE,MAAM,GAAG,EAAE;CACnD,OAAO,OACJ,QAAQ,gBAAgB,SAAS,EACjC,QAAQ,eAAe,OAAO;AACnC;AAEO,SAAS,UAAU,OAAuB;CAC/C,MAAM,SAAS,MAAM,QAAQ,OAAO,EAAE,EAAE,MAAM,GAAG,EAAE;CACnD,OAAO,OACJ,QAAQ,gBAAgB,OAAO,EAC/B,QAAQ,eAAe,OAAO,EAC9B,QAAQ,qBAAqB,OAAO;AACzC;AAEO,SAAS,eAAe,OAAwB;CACrD,MAAM,SAAS,MAAM,MAAM,GAAG,EAAE,EAAC,EAAG,YAAY;CAChD,OAAO,WAAW,UAAa,sBAAsB,SAAS,MAAM;AACtE;AAGO,SAAS,kBAAkB,YAA6B;CAC7D,IAAI,CAAC,YAAY;EACf,OAAO;CACT;CAEA,MAAM,QAAQ,IAAI,KAAK,UAAU,EAAE,SAAS,IAAI;CAChD,OAAO,SAAS;AAClB;;AD/BA,mCAAS,oBAAoB;CAC3B,6BAAG,sEAAsE;EACvE,iCAAO,YAAY,aAAa,CAAC,EAAE,KAAK,iBAAiB;EACzD,iCAAO,YAAY,eAAe,CAAC,EAAE,KAAK,iBAAiB;CAC7D,CAAC;CAED,6BAAG,gDAAgD;EACjD,iCAAO,UAAU,aAAa,CAAC,EAAE,KAAK,gBAAgB;EACtD,iCAAO,UAAU,cAAc,CAAC,EAAE,KAAK,gBAAgB;CACzD,CAAC;CAED,6BAAG,+CAA+C;EAChD,iCAAO,eAAe,kBAAkB,CAAC,EAAE,KAAK,IAAI;EACpD,iCAAO,eAAe,iCAAiC,CAAC,EAAE,KAAK,KAAK;CACtE,CAAC;CAED,6BAAG,0EAA0E;EAC3E,iCAAO,kBAAkB,EAAE,CAAC,EAAE,KAAK,IAAI;EACvC,iCAAO,kBAAkB,YAAY,CAAC,EAAE,KAAK,IAAI;CACnD,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["form-rules.spec.ts","form-rules.ts"],"sourcesContent":["import { describe, expect, it } from 'vitest';\r\nimport { formatCpf, formatPhone, isAllowedEmail, isValidBirthMonth } from './form-rules';\r\n\r\ndescribe('form rules', () => {\r\n  it('formats Brazilian phone numbers and limits them to 11 digits', () => {\r\n    expect(formatPhone('11987654321')).toBe('(11) 98765-4321');\r\n    expect(formatPhone('1198765432199')).toBe('(11) 98765-4321');\r\n  });\r\n\r\n  it('formats CPF and limits it to 11 digits', () => {\r\n    expect(formatCpf('12345678901')).toBe('123.456.789-01');\r\n    expect(formatCpf('123456789012')).toBe('123.456.789-01');\r\n  });\r\n\r\n  it('accepts only configured email domains', () => {\r\n    expect(isAllowedEmail('pessoa@gmail.com')).toBe(true);\r\n    expect(isAllowedEmail('pessoa@dominio-inexistente.test')).toBe(false);\r\n  });\r\n\r\n  it('keeps the existing empty-date behavior and validates month range', () => {\r\n    expect(isValidBirthMonth('')).toBe(true);\r\n    expect(isValidBirthMonth('2000-12-01')).toBe(true);\r\n  });\r\n});\r\n","const ALLOWED_EMAIL_DOMAINS: readonly string[] = [\r\n  'gmail.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'yahoo.com',\r\n  'mail.com', 'protonmail.com', 'aol.com', 'terra.com.br', 'uol.com.br',\r\n  'ig.com.br', 'globo.com', 'live.com', 'msn.com', 'ymail.com',\r\n];\r\n\r\nexport function formatPhone(value: string): string {\r\n  const digits = value.replace(/\\D/g, '').slice(0, 11);\r\n  return digits\r\n    .replace(/^(\\d{2})(\\d)/, '($1) $2')\r\n    .replace(/(\\d{5})(\\d)/, '$1-$2');\r\n}\r\n\r\nexport function formatCpf(value: string): string {\r\n  const digits = value.replace(/\\D/g, '').slice(0, 11);\r\n  return digits\r\n    .replace(/^(\\d{3})(\\d)/, '$1.$2')\r\n    .replace(/(\\d{3})(\\d)/, '$1.$2')\r\n    .replace(/(\\d{3})(\\d{1,2})$/, '$1-$2');\r\n}\r\n\r\nexport function isAllowedEmail(email: string): boolean {\r\n  const domain = email.split('@')[1]?.toLowerCase();\r\n  return domain !== undefined && ALLOWED_EMAIL_DOMAINS.includes(domain);\r\n}\r\n\r\n/** Mantém a regra atualmente aplicada pelo frontend e backend React. */\r\nexport function isValidBirthMonth(dateString: string): boolean {\r\n  if (!dateString) {\r\n    return true;\r\n  }\r\n\r\n  const month = new Date(dateString).getMonth() + 1;\r\n  return month <= 12;\r\n}\r\n"],"file":"/src/app/core/utils/form-rules.spec.ts"}

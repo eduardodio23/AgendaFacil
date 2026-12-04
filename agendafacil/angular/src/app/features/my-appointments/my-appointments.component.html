@@ -1,0 +1,53 @@
+<div class="meus-agendamentos-container">
+  <div class="meus-agendamentos-box">
+    <h1>Meus Agendamentos</h1>
+    <p>Gerencie seus atendimentos com praticidade pelo celular.</p>
+
+    @if (loading()) {
+      <p class="loading-text">Carregando seus agendamentos...</p>
+    } @else if (error()) {
+      <p class="error-text">{{ error() }}</p>
+    } @else if (appointments().length === 0) {
+      <p class="empty-text">Você ainda não tem agendamentos.</p>
+    } @else {
+      <div class="agenda-list">
+        @for (appointment of appointments(); track appointment.id) {
+          <div class="agenda-card" [class.canceled]="appointment.canceled">
+            <div class="agenda-card-header">
+              <span>{{ formatDate(appointment.data) }}</span>
+              <span>{{ appointment.horario }}</span>
+            </div>
+            <p><strong>Profissional:</strong> {{ appointment.profissional }}</p>
+            <p><strong>Valor:</strong> R$ {{ formatMoney(appointment.valor) }}</p>
+            <p><strong>Status:</strong> {{ appointment.canceled ? 'Cancelado' : appointment.extra ? 'Extra' : 'Agendado' }}</p>
+
+            @if (editingId() === appointment.id) {
+              <div class="edit-card" [formGroup]="draft">
+                <label class="edit-label" for="servico-{{ appointment.id }}">Serviço</label>
+                <select id="servico-{{ appointment.id }}" formControlName="servico">
+                  <option value="">Selecione</option>
+                  @for (service of services; track service.id) {
+                    <option [value]="service.nome">{{ service.nome }}</option>
+                  }
+                </select>
+                <label class="edit-label" for="observacoes-{{ appointment.id }}">Observações</label>
+                <textarea id="observacoes-{{ appointment.id }}" rows="3" formControlName="observacoes"></textarea>
+                <div class="card-actions">
+                  <button type="button" class="btn-secondary" (click)="cancelEditing()" [disabled]="saving()">Cancelar</button>
+                  <button type="button" class="btn-submit small" (click)="saveEdit(appointment.id)" [disabled]="saving()">Salvar</button>
+                </div>
+              </div>
+            } @else {
+              <p><strong>Serviço:</strong> {{ appointment.servico }}</p>
+              <p><strong>Observações:</strong> {{ appointment.observacoes || 'Sem observações' }}</p>
+              <div class="card-actions">
+                <button type="button" class="btn-secondary" (click)="startEditing(appointment)" [disabled]="appointment.canceled || saving()">Editar</button>
+                <button type="button" class="btn-submit small" (click)="cancelAppointment(appointment.id)" [disabled]="appointment.canceled || saving()">Cancelar</button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

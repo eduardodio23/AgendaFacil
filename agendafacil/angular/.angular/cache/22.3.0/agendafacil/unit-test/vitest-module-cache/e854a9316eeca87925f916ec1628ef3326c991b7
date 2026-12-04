@@ -1,0 +1,10 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/zone.js/fesm2015/zone.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/zone.js/fesm2015/zone-testing.js");
+// angular:polyfills:angular:polyfills
+
+
+//# debugId=9d419f40-0d57-573e-aa65-b87ad5163f2f
+//# sourceMappingURL=polyfills.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2VkdWFyL0RvY3VtZW50cy9BZ2VuZGFGYWNpbC9hZ2VuZGFmYWNpbC9hbmd1bGFyL3BvbHlmaWxscy5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4Il0sW10sWyI3IiwiOCJdLHt9LCIvbm9kZV9tb2R1bGVzL3pvbmUuanMvZmVzbTIwMTUvem9uZS5qcyIsIi9ub2RlX21vZHVsZXMvem9uZS5qcy9mZXNtMjAxNS96b25lLXRlc3RpbmcuanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA;AACA","names":[],"ignoreList":[],"sources":["angular:polyfills:angular:polyfills"],"sourcesContent":["import \"zone.js\";\nimport \"zone.js/testing\";"],"file":"/polyfills.js"}

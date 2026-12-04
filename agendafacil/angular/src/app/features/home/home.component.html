@@ -1,0 +1,50 @@
+<div class="PaginaPrincipal">
+  <section class="hero">
+    <h1>Bem-vindo à Barbearia Ramon</h1>
+    <p>{{ isBarber() ? 'Confira os agendamentos da semana e mantenha a agenda atualizada.' : 'Faça o seu agendamento e não seja surpreendido por filas!' }}</p>
+    <a [routerLink]="isBarber() ? '/barbeiro' : '/agendamentos'" class="cta-button">
+      {{ isBarber() ? 'Ver Agenda do Barbeiro' : 'Realizar Agendamento' }}
+    </a>
+  </section>
+  <section class="featured">
+    <h2>Horários de Funcionamento</h2>
+    <div class="products-grid">
+      <div class="products-card">
+        <ul>
+          <li><strong>Segunda a Sexta:</strong> 08:00 às 23:00</li>
+          <li><strong>Sábado:</strong> 08:00 às 18:00</li>
+          <li><strong>Domingo:</strong> 08:00 às 13:00</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  @if (!isBarber()) {
+    <section class="quick-access">
+      <div class="quick-access-card">
+        <div class="quick-access-header">
+          <div>
+            <h3>Meus agendamentos</h3>
+            <p>Acesse rapidamente seus horários e dias agendados.</p>
+          </div>
+          <a routerLink="/meus-agendamentos" class="small-link">Ver todos</a>
+        </div>
+        @if (loading()) {
+          <p class="quick-loading">Carregando agendamentos...</p>
+        } @else if (error()) {
+          <p class="quick-error">{{ error() }}</p>
+        } @else if (appointments().length === 0) {
+          <p class="quick-empty">Nenhum agendamento encontrado.</p>
+        } @else {
+          <div class="quick-list">
+            @for (appointment of appointments().slice(0, 3); track appointment.id) {
+              <div class="quick-item">
+                <div><strong>{{ formatDate(appointment.data) }}</strong><span>{{ appointment.horario }}</span></div>
+                <p>{{ appointment.servico }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>
