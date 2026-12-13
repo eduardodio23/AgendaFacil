@@ -7,14 +7,10 @@
    - Acesse https://vercel.com
    - Clique "New Project"
    - Selecione seu repositório do GitHub/GitLab
-   - Vercel detecta automaticamente (Vite React)
+   - O arquivo `agendafacil/vercel.json` configura o build e a saída do Angular
 
 2. **Configure Variáveis de Ambiente:**
-   - Na aba "Settings" → "Environment Variables"
-   - Adicione:
-   ```
-   VITE_API_URL=https://seu-backend.com
-   ```
+   - Antes de publicar, ajuste `apiBaseUrl` em `agendafacil/angular/src/environments/environment.production.ts` para `https://seu-backend.com`
 
 3. **Deploy:**
    - Clique "Deploy"
@@ -152,8 +148,8 @@ FRONTEND_URL = https://seu-vercel-app.vercel.app
 ```
 
 ### 5️⃣ Deploy Frontend
-- Vercel detecta automaticamente
-- Adicione `VITE_API_URL=https://seu-backend-railway.up.railway.app`
+- O Vercel usa o build Angular definido em `agendafacil/vercel.json`
+- Configure `apiBaseUrl` em `agendafacil/angular/src/environments/environment.production.ts` com `https://seu-backend-railway.up.railway.app`
 
 ---
 
@@ -164,7 +160,7 @@ FRONTEND_URL = https://seu-vercel-app.vercel.app
 - [ ] `DATABASE_URL` configurada no backend
 - [ ] SMTP configurado para email
 - [ ] Frontend no Vercel
-- [ ] `VITE_API_URL` apontando para backend correto
+- [ ] `apiBaseUrl` de produção apontando para o backend correto
 - [ ] Testar login/cadastro/esqueci-senha
 
 ---
@@ -218,7 +214,7 @@ Link enviado por email com: https://seu-app.vercel.app/reset-senha/:token
 - Gere nova senha de app
 
 **Frontend não conecta ao backend:**
-- VITE_API_URL está configurado?
+- `apiBaseUrl` de produção está configurado no Angular?
 - URL termina com `.app` ou `.up.railway.app`?
 - Sem `/` no final da URL
 

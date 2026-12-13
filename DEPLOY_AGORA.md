@@ -64,10 +64,10 @@ FRONTEND_URL = https://seu-frontend.vercel.app
 ```
 
 ### Vercel Frontend:
-Vá em seu projeto → "Settings" → "Environment Variables" e configure:
+O projeto Vercel usa o Angular configurado em `agendafacil/vercel.json`. Antes do deploy, ajuste `apiBaseUrl` em `agendafacil/angular/src/environments/environment.production.ts` para a URL pública da API:
 
 ```
-VITE_API_URL = https://seu-backend.up.railway.app
+apiBaseUrl: 'https://seu-backend.up.railway.app'
 ```
 
 ---
@@ -79,7 +79,7 @@ VITE_API_URL = https://seu-backend.up.railway.app
 - [ ] Redeployou no Vercel
 - [ ] Configurou DATABASE_URL no Railway
 - [ ] Configurou SMTP no Railway
-- [ ] Configurou VITE_API_URL no Vercel
+- [ ] Configurou `apiBaseUrl` de produção no Angular
 - [ ] Testou login em: https://seu-app.vercel.app
 - [ ] Recebeu email de "Esqueci a Senha"
 

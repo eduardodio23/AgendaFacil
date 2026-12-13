@@ -1,0 +1,114 @@
+<div class="agendamentos-container">
+  <div class="agendamentos-box">
+    <h1>Agendamento</h1>
+    <p class="agendamentos-subtitle">Agende em poucos passos e acompanhe sua visita pelo celular.</p>
+
+    @if (carregandoCatalogo()) {
+      <p class="helper-text">Carregando serviços e barbeiros...</p>
+    }
+    <form [formGroup]="formulario" (ngSubmit)="enviar()" class="agendamentos-form" novalidate>
+      <div class="form-section">
+        <h2>Selecione o Serviço *</h2>
+        <div class="servicos-grid">
+          @for (servico of servicos(); track servico.id) {
+            <label class="servico-card" [class.selected]="formulario.controls.servicoId.value === servico.id.toString()">
+              <input type="radio" name="servicoId" formControlName="servicoId" [value]="servico.id.toString()" required>
+              <div class="servico-info">
+                <span class="servico-nome">{{ servico.nome }}</span>
+                <span class="servico-detalhes">{{ servico.duracaoMinutos }} min • {{ servico.preco | currency:'BRL' }}</span>
+              </div>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Selecione o Profissional *</h2>
+        <div class="profissionais-grid">
+          @for (barbeiro of barbeiros(); track barbeiro.id) {
+            <label class="profissional-card" [class.selected]="formulario.controls.barbeiroId.value === barbeiro.id.toString()">
+              <input type="radio" name="barbeiroId" formControlName="barbeiroId" [value]="barbeiro.id.toString()" required>
+              <span class="profissional-nome">{{ barbeiro.nome }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Data e Horário *</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="data">Data</label>
+            <input id="data" type="date" formControlName="data" [min]="hoje" required>
+          </div>
+          <div class="form-group">
+            <label for="horario">Horário</label>
+            <select id="horario" formControlName="horario" required [disabled]="horariosDisponiveis().length === 0">
+              <option value="">Selecione um horário</option>
+              @for (horario of horariosDisponiveis(); track horario) {
+                <option [value]="horario">{{ horario }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        @if (carregandoHorarios()) {
+          <p class="helper-text">Buscando horários disponíveis...</p>
+        } @else if (horariosDisponiveis().length > 0) {
+          <div class="availability-card">
+            <p>Horários livres: {{ horariosDisponiveis().length }}</p>
+          </div>
+        }
+        <label class="checkbox-card">
+          <input type="checkbox" [checked]="atendimentoExtra()" (change)="alternarAtendimentoExtra($event)">
+          <span>Quero marcar este atendimento como extra nas observações.</span>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <h2>Seus Dados</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" type="tel" formControlName="telefone" placeholder="(00) 00000-0000" required (input)="formatarTelefoneInput($event)">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="observacoes">Observações (opcional)</label>
+          <textarea id="observacoes" formControlName="observacao" placeholder="Alguma informação adicional para o agendamento?" rows="3"></textarea>
+        </div>
+      </div>
+
+      @if (servicoSelecionado; as servico) {
+        @if (formulario.controls.data.value && formulario.controls.horario.value) {
+          <div class="agendamento-resumo">
+            <h3>Resumo do Agendamento</h3>
+            <p><strong>Serviço:</strong> {{ servico.nome }}</p>
+            <p><strong>Duração:</strong> {{ servico.duracaoMinutos }} minutos</p>
+            <p><strong>Valor:</strong> {{ servico.preco | currency:'BRL' }}</p>
+            <p><strong>Data:</strong> {{ formulario.controls.data.value }}</p>
+            <p><strong>Horário:</strong> {{ formulario.controls.horario.value }}</p>
+            @if (atendimentoExtra()) {
+              <p><strong>Tipo:</strong> Extra</p>
+            }
+          </div>
+        }
+      }
+
+      @if (erro()) {
+        <p class="error-message">{{ erro() }}</p>
+      }
+      <button type="submit" class="btn-submit" [disabled]="carregando() || carregandoCatalogo()">{{ carregando() ? 'Enviando...' : 'Confirmar agendamento' }}</button>
+    </form>
+  </div>
+
+  @if (exibirModal()) {
+    <div class="modal-overlay">
+      <div class="modal-content">
+        <h3>Agendamento concluído</h3>
+        <p>Seu agendamento foi enviado com sucesso. Veja o barbeiro na agenda da semana.</p>
+        <button type="button" class="btn-submit" (click)="exibirModal.set(false)">Fechar</button>
+      </div>
+    </div>
+  }
+</div>

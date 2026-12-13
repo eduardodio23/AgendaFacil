@@ -1,0 +1,28 @@
+<div class="esqueci-senha-container">
+  <div class="esqueci-senha-box">
+    <h1>Esqueci Minha Senha</h1>
+    <p class="subtitle">Insira seu email para receber um link de redefinição de senha</p>
+
+    @if (sucesso()) {
+      <div class="success-message">
+        <h3>Email enviado com sucesso!</h3>
+        <p>Se o email existe em nossa base de dados, você receberá um link para redefinir sua senha.</p>
+        <p>Por favor, verifique sua caixa de entrada e pasta de spam.</p>
+      </div>
+    } @else {
+      <form [formGroup]="formulario" (ngSubmit)="enviar()" class="form" novalidate>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input id="email" type="email" formControlName="email" required placeholder="seu@email.com">
+        </div>
+        @if (erro()) {
+          <p class="error-message">{{ erro() }}</p>
+        }
+        <button type="submit" class="btn-submit" [disabled]="carregando()">
+          {{ carregando() ? 'Enviando...' : 'Enviar link de redefinição' }}
+        </button>
+        <p class="form-footer">Voltar para <a routerLink="/login">Login</a></p>
+      </form>
+    }
+  </div>
+</div>

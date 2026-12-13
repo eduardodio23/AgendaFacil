@@ -3,21 +3,21 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
 export const authGuard: CanActivateFn = () => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
-  return auth.isAuthenticated() ? true : router.createUrlTree(['/login']);
+  const autenticacao = inject(AuthService);
+  const roteador = inject(Router);
+  return autenticacao.estaLogado() ? true : roteador.createUrlTree(['/login']);
 };
 
 export const barberGuard: CanActivateFn = () => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
-  const user = auth.user();
+  const autenticacao = inject(AuthService);
+  const roteador = inject(Router);
+  const usuario = autenticacao.usuarioLogado();
 
-  if (!user) {
-    return router.createUrlTree(['/login']);
+  if (!usuario) {
+    return roteador.createUrlTree(['/login']);
   }
 
-  return user.role === 'barbeiro'
+  return autenticacao.ehBarbeiro()
     ? true
-    : router.createUrlTree(['/paginaprincipal']);
+    : roteador.createUrlTree(['/paginaprincipal']);
 };

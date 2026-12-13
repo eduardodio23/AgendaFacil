@@ -1,6 +1,6 @@
 # AgendaFácil — Angular
 
-Nova aplicação frontend standalone criada para a migração gradual do AgendaFácil. O frontend React existente permanece intacto em `agendafacil/`.
+Aplicação frontend padrão do AgendaFácil; desenvolvimento e deploy usam o Angular.
 
 ## Requisitos
 
@@ -9,7 +9,7 @@ Nova aplicação frontend standalone criada para a migração gradual do AgendaF
 
 ## Instalação e execução
 
-Na pasta `agendafacil/angular`:
+Na pasta `agendafacil`:
 
 ```sh
 npm install
@@ -18,24 +18,23 @@ npm start
 
 A aplicação de desenvolvimento estará em `http://localhost:4200`.
 
-## Build
+## Build e testes
+
+Na raiz `agendafacil`:
 
 ```sh
 npm run build
-```
-
-## Testes
-
-```sh
 npm test
 ```
 
 ## URL da API
 
-A URL local padrão é `http://localhost:3000`. Para outra API, ajuste `apiBaseUrl` em `src/environments/environment.ts` e `src/environments/environment.production.ts`; o build de produção troca automaticamente para o segundo arquivo.
+A URL padrão é `http://localhost:8080/api`, conforme o contrato REST do backend Spring Boot. Para outro endereço, atualize `apiUrl` em `src/environments/environment.ts` e `src/environments/environment.production.ts`.
+
+O backend Express que também existe neste repositório não implementa esse contrato; as chamadas reais dependem de uma instância Spring Boot disponível nessa URL.
 
 ## Estado da migração
 
-Migração implementada: shell standalone, cabeçalho/rodapé, rotas com lazy loading e guards, páginas públicas e autenticadas, formulários Reactive Forms, serviços tipados de API, estado de autenticação com signals e regras/estilos da interface React.
+Aplicação implementada com componentes standalone, cabeçalho/rodapé, rotas com lazy loading e guards, páginas públicas e autenticadas, formulários Reactive Forms, serviços tipados com HttpClient, estado de autenticação com signals e estilos da interface.
 
-Testes unitários verificam formatação e validações de formulário, horários/catálogo e persistência de autenticação. O checklist de paridade funcional está no README da raiz do repositório. As telas precisam ser conferidas manualmente no navegador e a URL de produção da API configurada antes do deploy.
+Testes unitários verificam formatação e validações de formulário e persistência da autenticação. A compilação não valida as respostas da API; para testar o fluxo completo, inicie o backend Spring Boot e confira as telas no navegador. Configure também a URL da API de produção antes do deploy.

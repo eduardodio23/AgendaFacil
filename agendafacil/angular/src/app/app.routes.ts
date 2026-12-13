@@ -5,43 +5,43 @@ export const routes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'login' },
 	{
 		path: 'login',
-		loadComponent: () => import('./features/auth/login/login.component').then((module) => module.LoginComponent),
+		loadComponent: () => import('./pages/autenticacao/login/login.component').then((module) => module.LoginComponent),
 	},
 	{
 		path: 'cadastro',
-		loadComponent: () => import('./features/auth/register/register.component').then((module) => module.RegisterComponent),
+		loadComponent: () => import('./pages/autenticacao/cadastro/cadastro.component').then((module) => module.CadastroComponent),
 	},
 	{
 		path: 'esqueci-senha',
-		loadComponent: () => import('./features/auth/forgot-password/forgot-password.component').then((module) => module.ForgotPasswordComponent),
+		loadComponent: () => import('./pages/autenticacao/esqueci-senha/esqueci-senha.component').then((module) => module.EsqueciSenhaComponent),
 	},
 	{
 		path: 'reset-senha/:token',
-		loadComponent: () => import('./features/auth/reset-password/reset-password.component').then((module) => module.ResetPasswordComponent),
+		loadComponent: () => import('./pages/autenticacao/reset-senha/reset-senha.component').then((module) => module.ResetSenhaComponent),
 	},
 	{
 		path: 'paginaprincipal',
 		canActivate: [authGuard],
-		loadComponent: () => import('./features/home/home.component').then((module) => module.HomeComponent),
+		loadComponent: () => import('./pages/pagina-principal/pagina-principal.component').then((module) => module.PaginaPrincipalComponent),
 	},
 	{
 		path: 'agendamentos',
 		canActivate: [authGuard],
-		loadComponent: () => import('./features/appointments/appointments.component').then((module) => module.AppointmentsComponent),
+		loadComponent: () => import('./pages/agendamentos/agendamentos.component').then((module) => module.AgendamentosComponent),
 	},
 	{
 		path: 'meus-agendamentos',
 		canActivate: [authGuard],
-		loadComponent: () => import('./features/my-appointments/my-appointments.component').then((module) => module.MyAppointmentsComponent),
+		loadComponent: () => import('./pages/meus-agendamentos/meus-agendamentos.component').then((module) => module.MeusAgendamentosComponent),
 	},
 	{
 		path: 'barbeiro',
 		canActivate: [authGuard, barberGuard],
-		loadComponent: () => import('./features/barber/barber.component').then((module) => module.BarberComponent),
+		loadComponent: () => import('./pages/barbeiro/barbeiro.component').then((module) => module.BarbeiroComponent),
 	},
 	{
 		path: 'sobrenos',
-		loadComponent: () => import('./features/about/about.component').then((module) => module.AboutComponent),
+		loadComponent: () => import('./pages/sobre-nos/sobre-nos.component').then((module) => module.SobreNosComponent),
 	},
 	{ path: '**', redirectTo: 'login' },
 ];

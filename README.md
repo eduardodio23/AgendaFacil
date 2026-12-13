@@ -1,13 +1,13 @@
 # AgendaFácil
 
-Sistema de agendamento online para barbearias com React (frontend) e Node.js (backend).
+Sistema de agendamento online para barbearias com frontend Angular e API Node.js.
 
 OBS: Este projeto está atualmente hospedado em produção no Vercel (frontend). O backend está hospedado como serviço gerenciado na Aiven (aiven.io). Para desenvolvimento local, siga as instruções abaixo.
 
 ## ⚡ Quick Start (5 minutos)
 
 ### 1. Pré-requisitos
-- **Node.js** v14+ ([Baixar](https://nodejs.org/))
+- **Node.js** v20.19+ ([Baixar](https://nodejs.org/))
 - **MySQL** 5.7+ ([Baixar](https://www.mysql.com/downloads/))
 
 ### 2. Banco de Dados
@@ -21,22 +21,22 @@ Nota: Em produção o banco e a API estão hospedados na Aiven (serviço gerenci
 
 ### 3. Instalar dependências
 
-**Frontend:**
+**Frontend Angular:**
 ```bash
 cd agendafacil
 npm install
-npm run dev
+npm start
 ```
-Acesse: http://localhost:5173
+Acesse: http://localhost:4200
 # AgendaFácil
 
-## Frontend Angular (migração React → Angular)
+## Frontend Angular
 
-O frontend Angular está em `agendafacil/angular`; o frontend React permanece em `agendafacil` como referência e fallback até a validação do novo app.
+O frontend Angular em `agendafacil/angular` é a aplicação usada pelos scripts do workspace e pelo deploy Vercel.
 
-Para desenvolvimento local, entre em `agendafacil/angular`, instale as dependências com `npm install` e inicie com `npm start` (servidor em `http://localhost:4200`). Para validar, rode `npm test` e `npm run build`. Configure a URL da API em `agendafacil/angular/src/environments/environment.ts` e `environment.production.ts` antes de executar contra backend local/remoto e publicar.
+Para desenvolvimento local, entre em `agendafacil`, instale as dependências com `npm install` e inicie com `npm start` (servidor em `http://localhost:4200`). Para validar, rode `npm test` e `npm run build`. Configure a URL da API em `agendafacil/angular/src/environments/environment.ts` e `environment.production.ts` antes de executar contra backend local/remoto e publicar.
 
-### Checklist de paridade React → Angular
+### Funcionalidades do frontend
 
 - [x] Redirect `/` e fallback para `/login`.
 - [x] Login, persistência de sessão na chave existente, logout e redirecionamento por perfil.
@@ -51,11 +51,12 @@ Para desenvolvimento local, entre em `agendafacil/angular`, instale as dependên
 - [x] Testes automatizados iniciais para as regras de formulário, horários/catálogo e sessão.
 - [x] Smoke test visual/navegação em desktop para Login, Cadastro, Sobre Nós, redirect sem sessão e redirecionamento de perfil cliente tentando acessar `/barbeiro`.
 - [ ] Conferir todas as telas em resoluções mobile e fluxos reais com API/banco/e-mail configurados.
-- [ ] Definir raiz de build/deploy do frontend como `agendafacil/angular` e configurar a URL de produção da API.
+- [x] Definir build/deploy padrão no Vercel para o app Angular (`angular/dist/agendafacil/browser`) com fallback de rotas SPA.
+- [ ] Configurar a URL de produção da API e validar os fluxos reais com API/banco/e-mail.
 
 O checklist marca funcionalidades implementadas e smoke tests efetivamente executados; testes integrados dependem do backend/API disponível. Não foi possível validar chamadas reais porque o backend local não estava rodando durante a conferência.
 
-Sistema de agendamento online para barbearias. Interface em React (Vite) e API em Node.js/Express; o banco de dados usa MySQL.
+Sistema de agendamento online para barbearias. Interface em Angular e API em Node.js/Express; o banco de dados usa MySQL.
 
 **Status de hospedagem:**
 - Frontend: hospedado no Vercel (deploy e CDN para a interface).
@@ -71,7 +72,7 @@ Sistema de agendamento online para barbearias. Interface em React (Vite) e API e
 - Frontend consome a API REST hospedada na Aiven; o backend faz persistência em MySQL gerenciado.
 
 **Arquitetura (resumo)**
-- `agendafacil/` — Frontend React + Vite, deploy no Vercel.
+- `agendafacil/angular/` — Frontend Angular ativo, build e deploy no Vercel configurados na raiz `agendafacil/`.
 - `agendafacilBackend/` — Backend Node.js/Express, deploy hospedado na Aiven; banco MySQL gerenciado pela Aiven.
 - Comunicação via HTTPS com endpoints REST. Variáveis de ambiente definem a `BACKEND_URL` usada pelo frontend em produção.
 

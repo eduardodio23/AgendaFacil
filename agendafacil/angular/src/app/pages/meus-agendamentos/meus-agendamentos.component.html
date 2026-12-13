@@ -1,0 +1,53 @@
+<div class="meus-agendamentos-container">
+  <div class="meus-agendamentos-box">
+    <h1>Meus Agendamentos</h1>
+    <p>Gerencie seus atendimentos com praticidade pelo celular.</p>
+
+    @if (carregando()) {
+      <p class="loading-text">Carregando seus agendamentos...</p>
+    } @else if (erro()) {
+      <p class="error-text">{{ erro() }}</p>
+    } @else if (agendamentos().length === 0) {
+      <p class="empty-text">Você ainda não tem agendamentos.</p>
+    } @else {
+      <div class="agenda-list">
+        @for (agendamento of agendamentos(); track agendamento.id) {
+          <div class="agenda-card" [class.canceled]="agendamento.status === 'CANCELADO'">
+            <div class="agenda-card-header">
+              <span>{{ formatarData(agendamento.dataHora) }}</span>
+              <span>{{ formatarHorario(agendamento.dataHora) }}</span>
+            </div>
+            <p><strong>Profissional:</strong> {{ agendamento.barbeiro.nome }}</p>
+            <p><strong>Valor:</strong> {{ agendamento.servico.preco | currency:'BRL' }}</p>
+            <p><strong>Status:</strong> {{ rotuloStatus(agendamento.status) }}</p>
+
+            @if (idEmEdicao() === agendamento.id) {
+              <div class="edit-card" [formGroup]="formularioEdicao">
+                <label class="edit-label" for="servico-{{ agendamento.id }}">Serviço</label>
+                <select id="servico-{{ agendamento.id }}" formControlName="servicoId">
+                  <option value="">Selecione</option>
+                  @for (servico of servicos(); track servico.id) {
+                    <option [value]="servico.id">{{ servico.nome }}</option>
+                  }
+                </select>
+                <label class="edit-label" for="observacao-{{ agendamento.id }}">Observações</label>
+                <textarea id="observacao-{{ agendamento.id }}" rows="3" formControlName="observacao"></textarea>
+                <div class="card-actions">
+                  <button type="button" class="btn-secondary" (click)="cancelarEdicao()" [disabled]="salvando()">Cancelar</button>
+                  <button type="button" class="btn-submit small" (click)="salvarEdicao(agendamento)" [disabled]="salvando()">Salvar</button>
+                </div>
+              </div>
+            } @else {
+              <p><strong>Serviço:</strong> {{ agendamento.servico.nome }}</p>
+              <p><strong>Observações:</strong> {{ agendamento.observacao || 'Sem observações' }}</p>
+              <div class="card-actions">
+                <button type="button" class="btn-secondary" (click)="iniciarEdicao(agendamento)" [disabled]="agendamento.status === 'CANCELADO' || salvando()">Editar</button>
+                <button type="button" class="btn-submit small" (click)="cancelarAgendamento(agendamento.id)" [disabled]="agendamento.status === 'CANCELADO' || salvando()">Cancelar</button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

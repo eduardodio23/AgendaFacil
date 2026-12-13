@@ -1,8 +1,30 @@
-# React + Vite
+# AgendaFácil — Frontend Angular
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+O frontend padrão do projeto é Angular. A aplicação está em `angular/` e é gerenciada pelo workspace npm da raiz.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js 20.19 ou superior
+- npm
+
+## Instalação e execução
+
+Na pasta `agendafacil`:
+
+```sh
+npm install
+npm start
+```
+
+A aplicação estará disponível em `http://localhost:4200`.
+
+## Build e testes
+
+```sh
+npm run build
+npm test
+```
+
+O deploy no Vercel usa o build Angular e publica `angular/dist/agendafacil/browser`. Configure a URL da API em `angular/src/environments/environment.ts` e `environment.production.ts`.
+
+O código do frontend fica em `angular/`; os comandos e o deploy usam essa aplicação.
