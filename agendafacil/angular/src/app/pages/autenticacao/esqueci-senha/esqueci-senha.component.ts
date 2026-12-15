@@ -17,6 +17,7 @@ export class EsqueciSenhaComponent {
 
   readonly carregando = signal(false);
   readonly sucesso = signal(false);
+  readonly tokenReset = signal('');
   readonly erro = signal('');
   readonly formulario = new FormGroup({
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
@@ -33,8 +34,9 @@ export class EsqueciSenhaComponent {
 
     this.carregando.set(true);
     this.autenticacao.esqueciSenha(this.formulario.controls.email.value).subscribe({
-      next: () => {
+      next: (resposta) => {
         this.sucesso.set(true);
+        this.tokenReset.set(resposta.tokenReset ?? '');
         this.formulario.controls.email.setValue('');
       },
       error: (erro: unknown) => {

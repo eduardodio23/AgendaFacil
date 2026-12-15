@@ -41,7 +41,7 @@ describe('AuthService', () => {
     const resposta: RespostaLogin = { token: 'token-teste', tipo: 'Bearer', usuario: usuarioExemplo };
 
     autenticacao.login({ email: usuarioExemplo.email, senha: 'senha-segura' }).subscribe();
-    requisicoes.expectOne('http://localhost:8080/api/auth/login').flush(resposta);
+    requisicoes.expectOne('http://localhost:8081/api/auth/login').flush(resposta);
 
     expect(autenticacao.usuarioLogado()).toEqual(usuarioExemplo);
     expect(autenticacao.estaLogado()).toBe(true);

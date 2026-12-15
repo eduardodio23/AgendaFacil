@@ -16,7 +16,7 @@ npm install
 npm start
 ```
 
-A aplicação estará disponível em `http://localhost:4200`.
+A aplicação estará disponível em `http://localhost:8080`.
 
 ## Build e testes
 

@@ -30,12 +30,12 @@ export class ResetSenhaComponent implements OnInit {
   readonly erro = signal('');
   readonly tokenValido = signal(false);
   readonly formulario = new FormGroup({
-    novaSenha: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(6)] }),
+    novaSenha: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(8), Validators.maxLength(72)] }),
     confirmarSenha: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   }, { validators: validarSenhasIguais });
 
   ngOnInit(): void {
-    this.rota.paramMap.pipe(takeUntilDestroyed(this.referenciaDestruicao)).subscribe((parametros) => {
+    this.rota.queryParamMap.pipe(takeUntilDestroyed(this.referenciaDestruicao)).subscribe((parametros) => {
       this.tokenRedefinicao = parametros.get('token') ?? '';
       this.validarToken();
     });
@@ -50,15 +50,8 @@ export class ResetSenhaComponent implements OnInit {
       this.validando.set(false);
       return;
     }
-
-    this.autenticacao.validarTokenReset(this.tokenRedefinicao).subscribe({
-      next: () => this.tokenValido.set(true),
-      error: () => {
-        this.erro.set('Link inválido ou expirado. Por favor, solicite uma nova redefinição de senha.');
-        this.validando.set(false);
-      },
-      complete: () => this.validando.set(false),
-    });
+    this.tokenValido.set(true);
+    this.validando.set(false);
   }
 
   enviar(): void {
@@ -69,8 +62,8 @@ export class ResetSenhaComponent implements OnInit {
       this.erro.set('Por favor, preencha todos os campos.');
       return;
     }
-    if (valores.novaSenha.length < 6) {
-      this.erro.set('Senha deve ter no mínimo 6 caracteres.');
+    if (valores.novaSenha.length < 8) {
+      this.erro.set('Senha deve ter no mínimo 8 caracteres.');
       return;
     }
     if (valores.novaSenha !== valores.confirmarSenha) {
@@ -79,7 +72,7 @@ export class ResetSenhaComponent implements OnInit {
     }
 
     this.carregando.set(true);
-    this.autenticacao.resetarSenha(this.tokenRedefinicao, valores.novaSenha, valores.confirmarSenha).subscribe({
+    this.autenticacao.resetarSenha(this.tokenRedefinicao, valores.novaSenha).subscribe({
       next: () => {
         globalThis.alert('Senha alterada com sucesso! Você já pode fazer login.');
         void this.roteador.navigateByUrl('/login');

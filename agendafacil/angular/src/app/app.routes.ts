@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, barberGuard } from './core/guards/auth.guard';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -16,7 +16,7 @@ export const routes: Routes = [
 		loadComponent: () => import('./pages/autenticacao/esqueci-senha/esqueci-senha.component').then((module) => module.EsqueciSenhaComponent),
 	},
 	{
-		path: 'reset-senha/:token',
+    path: 'reset-senha',
 		loadComponent: () => import('./pages/autenticacao/reset-senha/reset-senha.component').then((module) => module.ResetSenhaComponent),
 	},
 	{
@@ -33,11 +33,6 @@ export const routes: Routes = [
 		path: 'meus-agendamentos',
 		canActivate: [authGuard],
 		loadComponent: () => import('./pages/meus-agendamentos/meus-agendamentos.component').then((module) => module.MeusAgendamentosComponent),
-	},
-	{
-		path: 'barbeiro',
-		canActivate: [authGuard, barberGuard],
-		loadComponent: () => import('./pages/barbeiro/barbeiro.component').then((module) => module.BarbeiroComponent),
 	},
 	{
 		path: 'sobrenos',

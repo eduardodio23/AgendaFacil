@@ -4,10 +4,6 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import type { RequisicaoCadastro } from '../../../core/models/requisicoes-api.model';
 import { obterMensagemErro } from '../../../core/utils/mensagem-erro';
-import { emailEhPermitido, formatarCpf, formatarTelefone, mesNascimentoValido } from '../../../core/utils/regras-formulario';
-
-const validarMesNascimento: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
-  mesNascimentoValido(String(control.value)) ? null : { mesNascimentoInvalido: true };
 
 const validarSenhasIguais: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const senha = control.get('senha')?.value;
@@ -31,31 +27,18 @@ export class CadastroComponent {
   readonly enviando = signal(false);
   readonly exibirModal = signal(false);
   readonly formulario = new FormGroup({
-    nome: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
-    telefone: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    cpf: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    dataNascimento: new FormControl('', { nonNullable: true, validators: [validarMesNascimento] }),
-    senha: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(6)] }),
+    nome: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(120)] }),
+    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email, Validators.maxLength(254)] }),
+    senha: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(8), Validators.maxLength(72)] }),
     confirmarSenha: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   }, { validators: validarSenhasIguais });
-
-  formatarTelefoneInput(event: Event): void {
-    const campo = event.target as HTMLInputElement;
-    this.formulario.controls.telefone.setValue(formatarTelefone(campo.value));
-  }
-
-  formatarCpfInput(event: Event): void {
-    const campo = event.target as HTMLInputElement;
-    this.formulario.controls.cpf.setValue(formatarCpf(campo.value));
-  }
 
   enviar(): void {
     this.erro.set('');
     this.formulario.markAllAsTouched();
     const valores = this.formulario.getRawValue();
 
-    if (!valores.nome || !valores.email || !valores.telefone || !valores.cpf || !valores.senha || !valores.confirmarSenha) {
+    if (!valores.nome || !valores.email || !valores.senha || !valores.confirmarSenha) {
       this.erro.set('Por favor, preencha todos os campos.');
       return;
     }
@@ -63,16 +46,8 @@ export class CadastroComponent {
       this.erro.set('As senhas não coincidem.');
       return;
     }
-    if (valores.senha.length < 6) {
-      this.erro.set('Senha deve ter no mínimo 6 caracteres.');
-      return;
-    }
-    if (!emailEhPermitido(valores.email)) {
-      this.erro.set('Por favor, use um email de um provedor conhecido (Gmail, Hotmail, Outlook, iCloud, Yahoo etc.).');
-      return;
-    }
-    if (!mesNascimentoValido(valores.dataNascimento)) {
-      this.erro.set('Data de nascimento inválida.');
+    if (valores.senha.length < 8) {
+      this.erro.set('Senha deve ter no minimo 8 caracteres.');
       return;
     }
     if (this.formulario.invalid) {
@@ -82,9 +57,6 @@ export class CadastroComponent {
     const requisicao: RequisicaoCadastro = {
       nome: valores.nome,
       email: valores.email,
-      telefone: valores.telefone,
-      cpf: valores.cpf,
-      dataNascimento: valores.dataNascimento,
       senha: valores.senha,
     };
     this.enviando.set(true);
@@ -99,6 +71,6 @@ export class CadastroComponent {
   }
 
   irParaLogin(): void {
-    void this.roteador.navigateByUrl('/login');
+    void this.roteador.navigateByUrl('/paginaprincipal');
   }
 }

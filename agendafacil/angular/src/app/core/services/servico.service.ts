@@ -13,7 +13,4 @@ export class ServicoService {
     return this.http.get<Servico[]>(this.apiUrl);
   }
 
-  buscarPorId(id: number): Observable<Servico> {
-    return this.http.get<Servico>(`${this.apiUrl}/${encodeURIComponent(String(id))}`);
-  }
 }

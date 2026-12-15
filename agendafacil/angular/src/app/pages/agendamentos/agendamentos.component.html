@@ -4,7 +4,7 @@
     <p class="agendamentos-subtitle">Agende em poucos passos e acompanhe sua visita pelo celular.</p>
 
     @if (carregandoCatalogo()) {
-      <p class="helper-text">Carregando serviços e barbeiros...</p>
+      <p class="helper-text">Carregando serviços...</p>
     }
     <form [formGroup]="formulario" (ngSubmit)="enviar()" class="agendamentos-form" novalidate>
       <div class="form-section">
@@ -17,18 +17,6 @@
                 <span class="servico-nome">{{ servico.nome }}</span>
                 <span class="servico-detalhes">{{ servico.duracaoMinutos }} min • {{ servico.preco | currency:'BRL' }}</span>
               </div>
-            </label>
-          }
-        </div>
-      </div>
-
-      <div class="form-section">
-        <h2>Selecione o Profissional *</h2>
-        <div class="profissionais-grid">
-          @for (barbeiro of barbeiros(); track barbeiro.id) {
-            <label class="profissional-card" [class.selected]="formulario.controls.barbeiroId.value === barbeiro.id.toString()">
-              <input type="radio" name="barbeiroId" formControlName="barbeiroId" [value]="barbeiro.id.toString()" required>
-              <span class="profissional-nome">{{ barbeiro.nome }}</span>
             </label>
           }
         </div>
@@ -59,24 +47,6 @@
             <p>Horários livres: {{ horariosDisponiveis().length }}</p>
           </div>
         }
-        <label class="checkbox-card">
-          <input type="checkbox" [checked]="atendimentoExtra()" (change)="alternarAtendimentoExtra($event)">
-          <span>Quero marcar este atendimento como extra nas observações.</span>
-        </label>
-      </div>
-
-      <div class="form-section">
-        <h2>Seus Dados</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="telefone">Telefone</label>
-            <input id="telefone" type="tel" formControlName="telefone" placeholder="(00) 00000-0000" required (input)="formatarTelefoneInput($event)">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="observacoes">Observações (opcional)</label>
-          <textarea id="observacoes" formControlName="observacao" placeholder="Alguma informação adicional para o agendamento?" rows="3"></textarea>
-        </div>
       </div>
 
       @if (servicoSelecionado; as servico) {
@@ -88,9 +58,6 @@
             <p><strong>Valor:</strong> {{ servico.preco | currency:'BRL' }}</p>
             <p><strong>Data:</strong> {{ formulario.controls.data.value }}</p>
             <p><strong>Horário:</strong> {{ formulario.controls.horario.value }}</p>
-            @if (atendimentoExtra()) {
-              <p><strong>Tipo:</strong> Extra</p>
-            }
           </div>
         }
       }

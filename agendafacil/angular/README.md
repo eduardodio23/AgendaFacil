@@ -16,7 +16,7 @@ npm install
 npm start
 ```
 
-A aplicação de desenvolvimento estará em `http://localhost:4200`.
+A aplicação de desenvolvimento estará em `http://localhost:8080`.
 
 ## Build e testes
 
@@ -29,7 +29,7 @@ npm test
 
 ## URL da API
 
-A URL padrão é `http://localhost:8080/api`, conforme o contrato REST do backend Spring Boot. Para outro endereço, atualize `apiUrl` em `src/environments/environment.ts` e `src/environments/environment.production.ts`.
+A URL padrão local é `http://localhost:8081/api`; a porta 8080 fica reservada ao frontend. Para outro endereço de API, atualize `apiUrl` em `src/environments/environment.ts` e `src/environments/environment.production.ts`.
 
 O backend Express que também existe neste repositório não implementa esse contrato; as chamadas reais dependem de uma instância Spring Boot disponível nessa URL.
 

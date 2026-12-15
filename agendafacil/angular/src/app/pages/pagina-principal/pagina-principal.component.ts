@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Agendamento } from '../../core/models/agendamento.model';
 import { AgendamentoService } from '../../core/services/agendamento.service';
@@ -16,14 +16,12 @@ import { obterMensagemErro } from '../../core/utils/mensagem-erro';
 export class PaginaPrincipalComponent implements OnInit {
   readonly autenticacao = inject(AuthService);
   private readonly agendamentoService = inject(AgendamentoService);
-  readonly ehBarbeiro = computed(() => this.autenticacao.ehBarbeiro());
   readonly agendamentos = signal<Agendamento[]>([]);
   readonly carregando = signal(true);
   readonly erro = signal('');
 
   ngOnInit(): void {
-    const usuario = this.autenticacao.usuarioLogado();
-    if (!usuario || this.ehBarbeiro()) {
+    if (!this.autenticacao.usuarioLogado()) {
       this.carregando.set(false);
       return;
     }

@@ -6,32 +6,16 @@
     <form [formGroup]="formulario" (ngSubmit)="enviar()" class="cadastro-form" novalidate>
       <div class="form-group">
         <label for="nome">Nome Completo *</label>
-        <input id="nome" type="text" formControlName="nome" required placeholder="Digite seu nome completo">
+        <input id="nome" type="text" formControlName="nome" required maxlength="120" placeholder="Digite seu nome completo">
       </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="email">E-mail *</label>
-          <input id="email" type="email" formControlName="email" required placeholder="seu@email.com">
-        </div>
-        <div class="form-group">
-          <label for="telefone">Telefone *</label>
-          <input id="telefone" type="tel" formControlName="telefone" required placeholder="(00) 00000-0000" (input)="formatarTelefoneInput($event)">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="cpf">CPF *</label>
-          <input id="cpf" type="text" formControlName="cpf" required placeholder="000.000.000-00" maxlength="14" (input)="formatarCpfInput($event)">
-        </div>
-        <div class="form-group">
-          <label for="dataNascimento">Data de Nascimento</label>
-          <input id="dataNascimento" type="date" formControlName="dataNascimento">
-        </div>
+      <div class="form-group">
+        <label for="email">E-mail *</label>
+        <input id="email" type="email" formControlName="email" required maxlength="254" placeholder="seu@email.com">
       </div>
       <div class="form-row">
         <div class="form-group">
           <label for="senha">Senha *</label>
-          <input id="senha" type="password" formControlName="senha" required placeholder="Mínimo 6 caracteres" minlength="6">
+          <input id="senha" type="password" formControlName="senha" required placeholder="Minimo 8 caracteres" minlength="8" maxlength="72">
         </div>
         <div class="form-group">
           <label for="confirmarSenha">Confirmar Senha *</label>
@@ -51,8 +35,8 @@
     <div class="modal-overlay">
       <div class="modal-content">
         <h3>Cadastro concluído</h3>
-        <p>Seu usuário foi criado com sucesso. Agora você pode entrar na sua conta.</p>
-        <button type="button" class="btn-submit" (click)="irParaLogin()">Ir para Login</button>
+        <p>Seu usuário foi criado com sucesso e sua sessão já está ativa.</p>
+        <button type="button" class="btn-submit" (click)="irParaLogin()">Continuar</button>
       </div>
     </div>
   }

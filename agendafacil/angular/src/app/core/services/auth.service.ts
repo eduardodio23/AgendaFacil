@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { computed, Injectable, inject, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -27,23 +27,19 @@ export class AuthService {
   }
 
   cadastrar(dados: RequisicaoCadastro): Observable<RespostaLogin> {
-    return this.http.post<RespostaLogin>(`${this.apiUrl}/auth/register`, dados);
+    return this.http.post<RespostaLogin>(`${this.apiUrl}/auth/register`, dados).pipe(
+      tap((resposta) => this.salvarSessao(resposta)),
+    );
   }
 
   esqueciSenha(email: string): Observable<RespostaMensagem> {
     return this.http.post<RespostaMensagem>(`${this.apiUrl}/auth/esqueci-senha`, { email });
   }
 
-  validarTokenReset(token: string): Observable<RespostaMensagem> {
-    const parametros = new HttpParams().set('token', token);
-    return this.http.get<RespostaMensagem>(`${this.apiUrl}/auth/reset-senha/validar`, { params: parametros });
-  }
-
-  resetarSenha(token: string, novaSenha: string, confirmarSenha: string): Observable<RespostaMensagem> {
+  resetarSenha(token: string, novaSenha: string): Observable<RespostaMensagem> {
     return this.http.post<RespostaMensagem>(`${this.apiUrl}/auth/reset-senha`, {
       token,
       novaSenha,
-      confirmarSenha,
     });
   }
 

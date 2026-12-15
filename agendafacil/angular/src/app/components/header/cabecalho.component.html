@@ -8,12 +8,7 @@
       @if (autenticacao.usuarioLogado()) {
         <li><a routerLink="/paginaprincipal" routerLinkActive="active">Início</a></li>
         <li><a routerLink="/agendamentos" routerLinkActive="active">Agendamentos</a></li>
-        @if (!autenticacao.ehBarbeiro()) {
-          <li><a routerLink="/meus-agendamentos" routerLinkActive="active">Meus Agendamentos</a></li>
-        }
-        @if (autenticacao.ehBarbeiro()) {
-          <li><a routerLink="/barbeiro" routerLinkActive="active">Barbeiro</a></li>
-        }
+        <li><a routerLink="/meus-agendamentos" routerLinkActive="active">Meus Agendamentos</a></li>
         <li><a routerLink="/sobrenos" routerLinkActive="active">Sobre Nós</a></li>
         <li><button type="button" class="logout-button" (click)="sair()">Sair</button></li>
       } @else {

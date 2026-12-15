@@ -6,8 +6,10 @@
     @if (sucesso()) {
       <div class="success-message">
         <h3>Email enviado com sucesso!</h3>
-        <p>Se o email existe em nossa base de dados, você receberá um link para redefinir sua senha.</p>
-        <p>Por favor, verifique sua caixa de entrada e pasta de spam.</p>
+        <p>Se o email existe em nossa base, as instruções foram enviadas ou estarão disponíveis no modo local.</p>
+        @if (tokenReset()) {
+          <p><a routerLink="/reset-senha" [queryParams]="{ token: tokenReset() }">Redefinir senha</a></p>
+        }
       </div>
     } @else {
       <form [formGroup]="formulario" (ngSubmit)="enviar()" class="form" novalidate>

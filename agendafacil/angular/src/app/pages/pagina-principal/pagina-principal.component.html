@@ -1,10 +1,8 @@
 <div class="PaginaPrincipal">
   <section class="hero">
     <h1>Bem-vindo à Barbearia Ramon</h1>
-    <p>{{ ehBarbeiro() ? 'Confira os agendamentos da semana e mantenha a agenda atualizada.' : 'Faça o seu agendamento e não seja surpreendido por filas!' }}</p>
-    <a [routerLink]="ehBarbeiro() ? '/barbeiro' : '/agendamentos'" class="cta-button">
-      {{ ehBarbeiro() ? 'Ver agenda do barbeiro' : 'Realizar agendamento' }}
-    </a>
+    <p>Faça seu agendamento e acompanhe seus horários em um só lugar.</p>
+    <a routerLink="/agendamentos" class="cta-button">Realizar agendamento</a>
   </section>
   <section class="featured">
     <h2>Horários de Funcionamento</h2>
@@ -18,7 +16,6 @@
       </div>
     </div>
   </section>
-  @if (!ehBarbeiro()) {
     <section class="quick-access">
       <div class="quick-access-card">
         <div class="quick-access-header">
@@ -46,5 +43,4 @@
         }
       </div>
     </section>
-  }
 </div>
