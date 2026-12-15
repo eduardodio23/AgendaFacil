@@ -1,97 +1,58 @@
 # AgendaFácil
 
-Sistema de agendamento online para barbearias com frontend Angular e API Node.js.
+Sistema de agendamento para barbearias, com frontend Angular e API REST em Spring Boot.
 
-OBS: Este projeto está atualmente hospedado em produção no Vercel (frontend). O backend está hospedado como serviço gerenciado na Aiven (aiven.io). Para desenvolvimento local, siga as instruções abaixo.
+## Estrutura
 
-## ⚡ Quick Start (5 minutos)
+- `agendafacil/angular/` — aplicação web Angular e configuração de build/deploy do frontend.
+- `agendafacilbackend (1)/agendafacilbackend/` — API Spring Boot, autenticação JWT e persistência JPA.
 
-### 1. Pré-requisitos
-- **Node.js** v20.19+ ([Baixar](https://nodejs.org/))
-- **MySQL** 5.7+ ([Baixar](https://www.mysql.com/downloads/))
+## Requisitos
 
-### 2. Banco de Dados
-Abra o MySQL e execute:
-```sql
-CREATE DATABASE agendafacil;
-USE agendafacil;
-```
+- Node.js 20.19+ e npm para o frontend.
+- Java 21 para o backend.
+- MySQL é opcional no desenvolvimento local: o backend usa H2 em memória por padrão.
 
-Nota: Em produção o banco e a API estão hospedados na Aiven (serviço gerenciado). As credenciais e a URL da API em produção são diferentes das usadas localmente; use variáveis de ambiente para apontar para o serviço Aiven quando fizer deploy no Vercel.
+## Executar localmente
 
-### 3. Instalar dependências
+### Frontend
 
-**Frontend Angular:**
-```bash
-cd agendafacil
-npm install
+```powershell
+cd agendafacil\angular
+npm ci
 npm start
 ```
-Acesse: http://localhost:4200
-# AgendaFácil
 
-## Frontend Angular
+O frontend inicia em `http://localhost:8080`.
 
-O frontend Angular em `agendafacil/angular` é a aplicação usada pelos scripts do workspace e pelo deploy Vercel.
+### Backend
 
-Para desenvolvimento local, entre em `agendafacil`, instale as dependências com `npm install` e inicie com `npm start` (servidor em `http://localhost:4200`). Para validar, rode `npm test` e `npm run build`. Configure a URL da API em `agendafacil/angular/src/environments/environment.ts` e `environment.production.ts` antes de executar contra backend local/remoto e publicar.
+Abra `agendafacilbackend (1)/agendafacilbackend/pom.xml` no IntelliJ IDEA e execute `AgendaFacilApplication`. A API inicia em `http://localhost:8081` por padrão.
 
-### Funcionalidades do frontend
+O banco H2 é criado automaticamente e os serviços iniciais são inseridos na primeira execução. Os dados em memória são perdidos ao reiniciar o backend. Para apontar para MySQL, configure `DATABASE_URL`, `DATABASE_DRIVER`, `DATABASE_USERNAME` e `DATABASE_PASSWORD`.
 
-- [x] Redirect `/` e fallback para `/login`.
-- [x] Login, persistência de sessão na chave existente, logout e redirecionamento por perfil.
-- [x] Cadastro com formatação de telefone/CPF, restrição de domínio de e-mail, senha mínima e modal de sucesso.
-- [x] Recuperação de senha e reset com validação do token.
-- [x] Página principal com horários, chamada por perfil e resumo dos três próximos agendamentos retornados.
-- [x] Agendamento: serviços/profissional, datas/horários, disponibilidade, atendimento extra, resumo, telefone e confirmação.
-- [x] Meus agendamentos: lista, edição de serviço/observações e cancelamento.
-- [x] Painel do barbeiro: agenda semanal, cancelamento, faturamento e totais semanal/mensal.
-- [x] Sobre Nós, cabeçalho, navegação por perfil e rodapé.
-- [x] Rotas protegidas por autenticação e perfil de barbeiro; modelos e serviços de API tipados.
-- [x] Testes automatizados iniciais para as regras de formulário, horários/catálogo e sessão.
-- [x] Smoke test visual/navegação em desktop para Login, Cadastro, Sobre Nós, redirect sem sessão e redirecionamento de perfil cliente tentando acessar `/barbeiro`.
-- [ ] Conferir todas as telas em resoluções mobile e fluxos reais com API/banco/e-mail configurados.
-- [x] Definir build/deploy padrão no Vercel para o app Angular (`angular/dist/agendafacil/browser`) com fallback de rotas SPA.
-- [ ] Configurar a URL de produção da API e validar os fluxos reais com API/banco/e-mail.
+### CORS
 
-O checklist marca funcionalidades implementadas e smoke tests efetivamente executados; testes integrados dependem do backend/API disponível. Não foi possível validar chamadas reais porque o backend local não estava rodando durante a conferência.
+Por padrão, o backend aceita chamadas do frontend local em `http://localhost:8080`. Para outra origem, configure `CORS_ALLOWED_ORIGINS` com a origem exata, sem caminho ou barra final. Em produção, use a origem HTTPS do frontend.
 
-Sistema de agendamento online para barbearias. Interface em Angular e API em Node.js/Express; o banco de dados usa MySQL.
+## Conta administrativa local
 
-**Status de hospedagem:**
-- Frontend: hospedado no Vercel (deploy e CDN para a interface).
-- Backend e Banco: hospedados como serviço gerenciado na Aiven (aiven.io) — a API pública é consumida pelo frontend em produção.
+Para criar ou promover uma conta a administradora, configure `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` nas variáveis de ambiente da configuração de execução do backend no IntelliJ e reinicie a aplicação. O backend cria a conta se ela ainda não existir; se já existir, atribui o perfil `ADMIN` e atualiza a senha informada.
 
-**O que é o projeto**
-- Plataforma simples para clientes agendarem serviços de barbearia e para barbeiros gerenciarem horários e serviços.
-- Suporta autenticação de dois tipos de usuário: Cliente e Barbeiro.
+Essas variáveis devem ser usadas apenas quando se deseja provisionar uma administradora. Não coloque senhas no código, no README ou no Git. Como o banco local padrão é em memória, configure as variáveis antes de iniciar cada nova sessão do backend.
 
-**Como funciona (fluxo resumido)**
-- Cliente: cria conta → faz login → escolhe serviço e horário → agenda → recebe confirmação.
-- Barbeiro: faz login → visualiza agenda → confirma/recusa horários, gerencia serviços e disponibilidade.
-- Frontend consome a API REST hospedada na Aiven; o backend faz persistência em MySQL gerenciado.
+## API principal
 
-**Arquitetura (resumo)**
-- `agendafacil/angular/` — Frontend Angular ativo, build e deploy no Vercel configurados na raiz `agendafacil/`.
-- `agendafacilBackend/` — Backend Node.js/Express, deploy hospedado na Aiven; banco MySQL gerenciado pela Aiven.
-- Comunicação via HTTPS com endpoints REST. Variáveis de ambiente definem a `BACKEND_URL` usada pelo frontend em produção.
+- `POST /api/auth/register` e `POST /api/auth/login` — cadastro e autenticação.
+- `POST /api/auth/esqueci-senha` e `POST /api/auth/reset-senha` — recuperação de senha.
+- `GET /api/servicos` — catálogo de serviços.
+- `GET /api/agendamentos/horarios-disponiveis` — consulta de horários.
+- `POST /api/agendamentos`, `GET /api/agendamentos/meus` e `PATCH /api/agendamentos/{id}/cancelar` — agendamentos autenticados.
 
-**Contas de teste**
-- Barbeiro (administrador)
-	- Email: barbeiro@agendafacil.com
-	- Senha: barbeiro123
-- Cliente
-	- Email: cliente@agendafacil.com
-	- Senha: cliente123
+## Testes e produção
 
-**Desenvolvimento local (resumo)**
-- O repositório contém dois projetos: frontend (`agendafacil/`) e backend (`agendafacilBackend/`).
-- Para testar localmente, rode ambos em paralelo ou aponte o frontend para a `BACKEND_URL` da Aiven. Ajuste as variáveis de ambiente no Vercel quando for fazer o deploy.
+Na pasta `agendafacil/angular`, execute `npm test` e `npm run build`.
 
-**Observações de produção**
-- Nunca versionar credenciais: use as configurações de ambiente do Vercel e as informações de serviço fornecidas pela Aiven.
-- Em produção, aproveite os recursos gerenciados (backups e alta disponibilidade) que a Aiven oferece para o banco.
+O deploy do frontend está configurado em `agendafacil/vercel.json`. Antes de publicar, substitua a URL local da API em `agendafacil/angular/src/environments/environment.production.ts` pela URL HTTPS pública do backend e configure `CORS_ALLOWED_ORIGINS` no servidor com a origem pública do frontend.
 
----
-
-Desenvolvido com ❤️ para AgendaFácil
+O seletor de data da tela de agendamento apresenta calendário em português brasileiro e datas no formato `dd/MM/aaaa`; a API continua recebendo datas no formato ISO `aaaa-MM-dd`.

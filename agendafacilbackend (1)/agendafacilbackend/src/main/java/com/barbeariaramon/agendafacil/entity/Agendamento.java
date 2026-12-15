@@ -1,6 +1,7 @@
 package com.barbeariaramon.agendafacil.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDateTime;
 
@@ -24,6 +25,10 @@ public class Agendamento {
     private LocalDateTime dataHoraFim;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20)
     private StatusAgendamento status = StatusAgendamento.AGENDADO;
+    @Column(name = "charged_amount", precision = 10, scale = 2)
+    private BigDecimal valorCobrado;
+    @Enumerated(EnumType.STRING) @Column(name = "payment_method", length = 30)
+    private FormaPagamento formaPagamento;
     @Column(name = "created_at", nullable = false)
     private Instant criadoEm = Instant.now();
 
@@ -33,6 +38,7 @@ public class Agendamento {
         this.servico = servico;
         this.dataHora = dataHora;
         this.dataHoraFim = dataHoraFim;
+        this.valorCobrado = servico.getPreco();
     }
     public Long getId() { return id; }
     public Usuario getCliente() { return cliente; }
@@ -40,5 +46,9 @@ public class Agendamento {
     public LocalDateTime getDataHora() { return dataHora; }
     public LocalDateTime getDataHoraFim() { return dataHoraFim; }
     public StatusAgendamento getStatus() { return status; }
+    public BigDecimal getValorCobrado() { return valorCobrado; }
+    public FormaPagamento getFormaPagamento() { return formaPagamento; }
+    public void atualizarStatus(StatusAgendamento status) { this.status = status; }
+    public void atualizarFormaPagamento(FormaPagamento formaPagamento) { this.formaPagamento = formaPagamento; }
     public void cancelar() { this.status = StatusAgendamento.CANCELADO; }
 }

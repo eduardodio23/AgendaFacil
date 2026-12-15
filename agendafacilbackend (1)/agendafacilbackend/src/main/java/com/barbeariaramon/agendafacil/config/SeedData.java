@@ -22,10 +22,14 @@ public class SeedData {
                 services.save(new Servico("Barba", "Aparar e modelar a barba", 30, new BigDecimal("25.00")));
                 services.save(new Servico("Corte + Barba", "Combo completo", 60, new BigDecimal("55.00")));
             }
-            if (!adminEmail.isBlank() && !adminPassword.isBlank()
-                    && !users.existePorEmail(adminEmail.trim())) {
-                users.save(new Usuario("Administrador", adminEmail.trim(),
-                        encoder.encode(adminPassword), Perfil.ADMIN));
+            if (!adminEmail.isBlank() && !adminPassword.isBlank()) {
+                String email = adminEmail.trim();
+                String senhaHash = encoder.encode(adminPassword);
+                Usuario administrador = users.buscarPorEmail(email)
+                        .orElseGet(() -> new Usuario("Administrador", email, senhaHash, Perfil.ADMIN));
+                administrador.setPerfil(Perfil.ADMIN);
+                administrador.setSenhaHash(senhaHash);
+                users.save(administrador);
             }
         };
     }

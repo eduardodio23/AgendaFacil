@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> {
+    List<Agendamento> findAllByOrderByDataHoraAsc();
+
     @Query("select a from Agendamento a where a.cliente.id = :clienteId order by a.dataHora desc")
     List<Agendamento> listarPorCliente(@Param("clienteId") Long clienteId);
 

@@ -8,6 +8,8 @@ import jakarta.persistence.LockModeType;
 import java.util.List;
 
 public interface ServicoRepository extends JpaRepository<Servico, Long> {
+    List<Servico> findAllByOrderByNomeAsc();
+
     @Query("select s from Servico s where s.ativo = true order by s.nome")
     List<Servico> listarAtivosPorNome();
 

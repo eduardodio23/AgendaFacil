@@ -28,8 +28,15 @@ public class JwtService {
                 .issuedAt(Date.from(agora)).expiration(Date.from(agora.plusSeconds(validadeSegundos)))
                 .signWith(chave).compact();
     }
-    public String extrairAssunto(String token) {
-        return Jwts.parser().verifyWith(chave).build().parseSignedClaims(token).getPayload().getSubject();
+    public IdentidadeToken validar(String token) {
+        var claims = Jwts.parser().verifyWith(chave).build().parseSignedClaims(token).getPayload();
+        Object perfil = claims.get("role");
+        if (!(perfil instanceof String nomePerfil)) {
+            throw new IllegalArgumentException("Token sem perfil de usuário.");
+        }
+        return new IdentidadeToken(claims.getSubject(), nomePerfil);
     }
     public long validadeSegundos() { return validadeSegundos; }
+
+    public record IdentidadeToken(String email, String perfil) {}
 }

@@ -14,14 +14,16 @@ import java.util.Arrays;
 @Configuration
 public class SecurityConfig {
     @Bean
-    SecurityFilterChain cadeiaSeguranca(HttpSecurity http, JwtAuthenticationFilter filtroJwt) throws Exception {
+    SecurityFilterChain cadeiaSeguranca(HttpSecurity http, JwtAuthenticationFilter filtroJwt,
+                                        CorsConfigurationSource configuracaoCors) throws Exception {
         return http.csrf(csrf -> csrf.disable())
-                .cors(cors -> {})
+                .cors(cors -> cors.configurationSource(configuracaoCors))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/api/servicos/**",
                                 "/api/agendamentos/horarios-disponiveis/**",
                                 "/actuator/health", "/error").permitAll()
+                        .requestMatchers("/api/gestao/**").hasAnyRole("BARBEIRO", "ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(filtroJwt, UsernamePasswordAuthenticationFilter.class)
                 .build();
@@ -30,7 +32,7 @@ public class SecurityConfig {
     PasswordEncoder codificadorSenha() { return new BCryptPasswordEncoder(); }
     @Bean
     CorsConfigurationSource configuracaoCors(
-            @Value("${app.cors.allowed-origins:http://localhost:4200}") String origens) {
+            @Value("${app.cors.allowed-origins:http://localhost:8080}") String origens) {
         CorsConfiguration configuracao = new CorsConfiguration();
         configuracao.setAllowedOrigins(Arrays.stream(origens.split(",")).map(String::trim)
                 .filter(origem -> !origem.isEmpty()).toList());

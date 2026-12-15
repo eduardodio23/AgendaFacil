@@ -1,6 +1,7 @@
 package com.barbeariaramon.agendafacil.security;
 
 import io.jsonwebtoken.JwtException;
+import com.barbeariaramon.agendafacil.entity.Perfil;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -21,9 +22,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String cabecalho = request.getHeader("Authorization");
         if (cabecalho != null && cabecalho.startsWith("Bearer ")) {
             try {
-                String email = servicoJwt.extrairAssunto(cabecalho.substring(7));
-                var autenticacao = new UsernamePasswordAuthenticationToken(email, null,
-                        List.of(new SimpleGrantedAuthority("ROLE_USER")));
+                var identidade = servicoJwt.validar(cabecalho.substring(7));
+                Perfil perfil = Perfil.valueOf(identidade.perfil());
+                var autenticacao = new UsernamePasswordAuthenticationToken(identidade.email(), null,
+                        List.of(new SimpleGrantedAuthority("ROLE_" + perfil.name())));
                 SecurityContextHolder.getContext().setAuthentication(autenticacao);
             } catch (JwtException | IllegalArgumentException ignored) {
                 SecurityContextHolder.clearContext();

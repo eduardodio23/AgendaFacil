@@ -31,5 +31,6 @@ public class Usuario {
     public String getEmail() { return email; }
     public String getSenhaHash() { return senhaHash; }
     public Perfil getPerfil() { return perfil; }
+    public void setPerfil(Perfil perfil) { this.perfil = perfil; }
     public void setSenhaHash(String senhaHash) { this.senhaHash = senhaHash; }
 }

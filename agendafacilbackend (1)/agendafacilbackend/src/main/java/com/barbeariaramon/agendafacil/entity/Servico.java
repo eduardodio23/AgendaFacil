@@ -32,4 +32,11 @@ public class Servico {
     public int getDuracaoMinutos() { return duracaoMinutos; }
     public BigDecimal getPreco() { return preco; }
     public boolean isAtivo() { return ativo; }
+    public void atualizar(String nome, String descricao, int duracaoMinutos, BigDecimal preco, boolean ativo) {
+        this.nome = nome;
+        this.descricao = descricao;
+        this.duracaoMinutos = duracaoMinutos;
+        this.preco = preco;
+        this.ativo = ativo;
+    }
 }
