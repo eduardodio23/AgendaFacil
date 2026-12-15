@@ -26,8 +26,60 @@
         <h2>Data e Horário *</h2>
         <div class="form-row">
           <div class="form-group">
-            <label for="data">Data</label>
-            <input id="data" type="date" formControlName="data" [min]="hoje" required>
+            <label id="rotulo-data">Data</label>
+            <div class="seletor-data" lang="pt-BR">
+              <button
+                id="data"
+                class="seletor-data-acionador"
+                type="button"
+                aria-haspopup="dialog"
+                [attr.aria-expanded]="calendarioAberto()"
+                [attr.aria-label]="'Selecionar data. ' + (dataBrasileira || 'Nenhuma data selecionada')"
+                aria-labelledby="rotulo-data"
+                (click)="alternarCalendario()">
+                <span>{{ dataBrasileira || 'dd/mm/aaaa' }}</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M7 2v4m10-4v4M4 9h16M5 4h14a1 1 0 0 1 1 1v15H4V5a1 1 0 0 1 1-1Z"></path>
+                </svg>
+              </button>
+              @if (calendarioAberto()) {
+                <div
+                  class="calendario-popover"
+                  role="dialog"
+                  aria-label="Selecionar data"
+                  (keydown.escape)="fecharCalendario()">
+                  <div class="calendario-cabecalho">
+                    <button
+                      type="button"
+                      aria-label="Mês anterior"
+                      [disabled]="mesAnteriorDesabilitado"
+                      (click)="mudarMes(-1)">‹</button>
+                    <strong>{{ tituloMes }}</strong>
+                    <button type="button" aria-label="Próximo mês" (click)="mudarMes(1)">›</button>
+                  </div>
+                  <div class="calendario-grade" role="grid" [attr.aria-label]="tituloMes">
+                    @for (diaSemana of diasDaSemana; track diaSemana) {
+                      <span class="calendario-dia-semana" role="columnheader">{{ diaSemana }}</span>
+                    }
+                    @for (dia of diasCalendario(); track $index) {
+                      @if (dia) {
+                        <button
+                          class="calendario-dia"
+                          type="button"
+                          role="gridcell"
+                          [disabled]="dia.data < hoje"
+                          [class.selecionado]="dia.data === formulario.controls.data.value"
+                          [attr.aria-label]="'Selecionar ' + formatarDataAcessivel(dia.data)"
+                          [attr.aria-pressed]="dia.data === formulario.controls.data.value"
+                          (click)="selecionarData(dia.data)">{{ dia.numero }}</button>
+                      } @else {
+                        <span class="calendario-espaco" aria-hidden="true"></span>
+                      }
+                    }
+                  </div>
+                </div>
+              }
+            </div>
           </div>
           <div class="form-group">
             <label for="horario">Horário</label>
@@ -56,7 +108,7 @@
             <p><strong>Serviço:</strong> {{ servico.nome }}</p>
             <p><strong>Duração:</strong> {{ servico.duracaoMinutos }} minutos</p>
             <p><strong>Valor:</strong> {{ servico.preco | currency:'BRL' }}</p>
-            <p><strong>Data:</strong> {{ formulario.controls.data.value }}</p>
+            <p><strong>Data:</strong> {{ dataBrasileira }}</p>
             <p><strong>Horário:</strong> {{ formulario.controls.horario.value }}</p>
           </div>
         }

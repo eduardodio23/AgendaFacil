@@ -1,0 +1,243 @@
+<main class="painel-container">
+  <header class="painel-titulo">
+    <div>
+      <h1>Painel de gestão</h1>
+      <p>Agenda, serviços e resultados da barbearia.</p>
+    </div>
+  </header>
+
+  <nav class="painel-abas" aria-label="Seções do painel">
+    <button type="button" [class.ativa]="abaAtiva() === 'agendamentos'" (click)="selecionarAba('agendamentos')">
+      Agendamentos
+    </button>
+    <button type="button" [class.ativa]="abaAtiva() === 'servicos'" (click)="selecionarAba('servicos')">
+      Serviços
+    </button>
+    <button type="button" [class.ativa]="abaAtiva() === 'relatorios'" (click)="selecionarAba('relatorios')">
+      Relatórios
+    </button>
+  </nav>
+
+  @if (erro()) {
+    <p class="painel-erro" role="alert">{{ erro() }}</p>
+  }
+
+  @if (abaAtiva() === 'agendamentos') {
+    <section class="painel-secao" aria-labelledby="titulo-agendamentos">
+      <div class="secao-cabecalho">
+        <div>
+          <h2 id="titulo-agendamentos">Agenda dos clientes</h2>
+          <p>Consulte reservas, atualize status e registre a forma de pagamento.</p>
+        </div>
+      </div>
+
+      <div class="painel-filtros">
+        <label>
+          Data inicial
+          <input
+            type="text"
+            inputmode="numeric"
+            placeholder="DD/MM/AAAA"
+            maxlength="10"
+            [value]="filtroInicio()"
+            (input)="alterarFiltroInicio($event)">
+        </label>
+        <label>
+          Data final
+          <input
+            type="text"
+            inputmode="numeric"
+            placeholder="DD/MM/AAAA"
+            maxlength="10"
+            [value]="filtroFim()"
+            (input)="alterarFiltroFim($event)">
+        </label>
+        <label>
+          Status
+          <select id="filtro-status" [value]="filtroStatus()" (change)="atualizarFiltroStatus($event)">
+            <option value="">Todos</option>
+            @for (item of status; track item.valor) {
+              <option [value]="item.valor">{{ item.rotulo }}</option>
+            }
+          </select>
+        </label>
+        <button type="button" class="botao-secundario" (click)="aplicarFiltros()">Filtrar</button>
+      </div>
+
+      @if (carregandoAgenda()) {
+        <p class="estado-painel">Carregando agendamentos...</p>
+      } @else if (agendamentos().length === 0) {
+        <p class="estado-painel">Nenhum agendamento encontrado nesse período.</p>
+      } @else {
+        <div class="lista-agendamentos">
+          @for (agendamento of agendamentos(); track agendamento.id) {
+            <article class="card-agendamento">
+              <div class="card-agendamento-cabecalho">
+                <div>
+                  <h3>{{ agendamento.nomeCliente }}</h3>
+                  <p>{{ formatarData(agendamento.dataHora) }} às {{ formatarHorario(agendamento.dataHora) }}</p>
+                </div>
+                <span [class]="'status-agendamento status-' + agendamento.status.toLowerCase()">
+                  {{ rotuloStatus(agendamento.status) }}
+                </span>
+              </div>
+              <div class="detalhes-agendamento">
+                <p><strong>Serviço:</strong> {{ agendamento.servico.nome }}</p>
+                <p><strong>Valor:</strong> {{ agendamento.valorCobrado | currency:'BRL' }}</p>
+                <label>
+                  Forma de pagamento
+                  <select
+                    [value]="agendamento.formaPagamento ?? ''"
+                    [disabled]="agendamentoEmAtualizacao() === agendamento.id || agendamento.status === 'CANCELADO'"
+                    (change)="atualizarPagamento(agendamento, $event)">
+                    <option value="">Não informado</option>
+                    @for (forma of formasPagamento; track forma.valor) {
+                      <option [value]="forma.valor">{{ forma.rotulo }}</option>
+                    }
+                  </select>
+                </label>
+              </div>
+              @if (agendamento.status === 'AGENDADO' || agendamento.status === 'CONFIRMADO') {
+                <div class="acoes-agendamento">
+                  @if (agendamento.status === 'AGENDADO') {
+                    <button
+                      type="button"
+                      class="botao-principal"
+                      [disabled]="agendamentoEmAtualizacao() === agendamento.id"
+                      (click)="atualizarStatus(agendamento, 'CONFIRMADO')">Confirmar</button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="botao-principal"
+                      [disabled]="agendamentoEmAtualizacao() === agendamento.id"
+                      (click)="atualizarStatus(agendamento, 'CONCLUIDO')">Marcar como concluído</button>
+                  }
+                  <button
+                    type="button"
+                    class="botao-perigo"
+                    [disabled]="agendamentoEmAtualizacao() === agendamento.id"
+                    (click)="atualizarStatus(agendamento, 'CANCELADO')">Cancelar</button>
+                </div>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (abaAtiva() === 'servicos') {
+    <section class="painel-secao" aria-labelledby="titulo-servicos">
+      <div class="secao-cabecalho">
+        <div>
+          <h2 id="titulo-servicos">Serviços</h2>
+          <p>Edite preços, duração e descrição/observações do catálogo.</p>
+        </div>
+      </div>
+
+      <div class="servicos-layout">
+        <form class="formulario-servico" [formGroup]="formularioServico" (ngSubmit)="salvarServico()">
+          <h3>{{ formularioServico.controls.id.value ? 'Editar serviço' : 'Novo serviço' }}</h3>
+          <label>
+            Nome
+            <input formControlName="nome" maxlength="100">
+          </label>
+          <label>
+            Descrição e observações
+            <textarea formControlName="descricao" maxlength="500" rows="4"></textarea>
+          </label>
+          <div class="campos-servico">
+            <label>
+              Duração (minutos)
+              <input formControlName="duracaoMinutos" type="number" min="5" max="720" step="5">
+            </label>
+            <label>
+              Preço (R$)
+              <input formControlName="preco" type="number" min="0.01" step="0.01">
+            </label>
+          </div>
+          <label class="controle-ativo">
+            <input formControlName="ativo" type="checkbox">
+            Serviço ativo para novos agendamentos
+          </label>
+          <div class="acoes-servico">
+            <button type="submit" class="botao-principal" [disabled]="salvandoServico()">
+              {{ salvandoServico() ? 'Salvando...' : 'Salvar serviço' }}
+            </button>
+            @if (formularioServico.controls.id.value) {
+              <button type="button" class="botao-secundario" (click)="limparFormularioServico()">Cancelar edição</button>
+            }
+          </div>
+        </form>
+
+        <div class="lista-servicos">
+          @if (carregandoServicos()) {
+            <p class="estado-painel">Carregando serviços...</p>
+          } @else {
+            @for (servico of servicos(); track servico.id) {
+              <article class="card-servico" [class.servico-inativo]="!servico.ativo">
+                <div>
+                  <h3>{{ servico.nome }}</h3>
+                  <p>{{ servico.descricao || 'Sem descrição' }}</p>
+                  <span>{{ servico.duracaoMinutos }} min · {{ servico.preco | currency:'BRL' }}</span>
+                </div>
+                <div class="acoes-servico">
+                  <button type="button" class="botao-secundario" (click)="editarServico(servico)">Editar</button>
+                  <button type="button" class="botao-secundario" (click)="alternarAtivo(servico)">
+                    {{ servico.ativo ? 'Desativar' : 'Ativar' }}
+                  </button>
+                </div>
+              </article>
+            }
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (abaAtiva() === 'relatorios') {
+    <section class="painel-secao" aria-labelledby="titulo-relatorios">
+      <div class="secao-cabecalho">
+        <div>
+          <h2 id="titulo-relatorios">Relatórios</h2>
+          <p>O faturamento considera somente agendamentos concluídos.</p>
+        </div>
+      </div>
+      <div class="painel-filtros filtros-relatorio">
+        <label>
+          Data inicial
+          <input
+            type="text"
+            inputmode="numeric"
+            placeholder="DD/MM/AAAA"
+            maxlength="10"
+            [value]="filtroInicio()"
+            (input)="alterarFiltroInicio($event)">
+        </label>
+        <label>
+          Data final
+          <input
+            type="text"
+            inputmode="numeric"
+            placeholder="DD/MM/AAAA"
+            maxlength="10"
+            [value]="filtroFim()"
+            (input)="alterarFiltroFim($event)">
+        </label>
+        <button type="button" class="botao-secundario" (click)="carregarRelatorio()">Atualizar relatório</button>
+      </div>
+      @if (carregandoRelatorio()) {
+        <p class="estado-painel">Carregando relatório...</p>
+      } @else if (relatorio(); as resumo) {
+        <div class="metricas-relatorio">
+          <article><span>Agendamentos</span><strong>{{ resumo.totalAgendamentos }}</strong></article>
+          <article><span>Agendados</span><strong>{{ resumo.agendados }}</strong></article>
+          <article><span>Confirmados</span><strong>{{ resumo.confirmados }}</strong></article>
+          <article><span>Concluídos</span><strong>{{ resumo.concluidos }}</strong></article>
+          <article><span>Cancelados</span><strong>{{ resumo.cancelados }}</strong></article>
+          <article class="metrica-faturamento"><span>Faturamento</span><strong>{{ resumo.faturamento | currency:'BRL' }}</strong></article>
+        </div>
+      }
+    </section>
+  }
+</main>

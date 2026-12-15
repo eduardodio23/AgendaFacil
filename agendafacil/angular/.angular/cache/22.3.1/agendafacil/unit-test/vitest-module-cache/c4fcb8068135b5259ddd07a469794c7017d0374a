@@ -1,0 +1,66 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/vitest/dist/index.js", {"importedNames":["describe","expect","it"]});
+
+// src/app/core/utils/regras-formulario.spec.ts
+
+// src/app/core/utils/regras-formulario.ts
+var DOMINIOS_EMAIL_PERMITIDOS = [
+	"gmail.com",
+	"hotmail.com",
+	"outlook.com",
+	"icloud.com",
+	"yahoo.com",
+	"mail.com",
+	"protonmail.com",
+	"aol.com",
+	"terra.com.br",
+	"uol.com.br",
+	"ig.com.br",
+	"globo.com",
+	"live.com",
+	"msn.com",
+	"ymail.com"
+];
+function formatarTelefone(valor) {
+	const digitos = valor.replace(/\D/g, "").slice(0, 11);
+	return digitos.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{5})(\d)/, "$1-$2");
+}
+function formatarCpf(valor) {
+	const digitos = valor.replace(/\D/g, "").slice(0, 11);
+	return digitos.replace(/^(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+}
+function emailEhPermitido(email) {
+	const dominio = email.split("@")[1]?.toLowerCase();
+	return dominio !== void 0 && DOMINIOS_EMAIL_PERMITIDOS.includes(dominio);
+}
+function mesNascimentoValido(data) {
+	if (!data) {
+		return true;
+	};
+	const mes = new Date(data).getMonth() + 1;
+	return mes <= 12;
+}
+// src/app/core/utils/regras-formulario.spec.ts
+(0,__vite_ssr_import_1__.describe)("regras de formulário", () => {
+	(0,__vite_ssr_import_1__.it)("formats Brazilian phone numbers and limits them to 11 digits", () => {
+		(0,__vite_ssr_import_1__.expect)(formatarTelefone("11987654321")).toBe("(11) 98765-4321");
+		(0,__vite_ssr_import_1__.expect)(formatarTelefone("1198765432199")).toBe("(11) 98765-4321");
+	});
+	(0,__vite_ssr_import_1__.it)("formats CPF and limits it to 11 digits", () => {
+		(0,__vite_ssr_import_1__.expect)(formatarCpf("12345678901")).toBe("123.456.789-01");
+		(0,__vite_ssr_import_1__.expect)(formatarCpf("123456789012")).toBe("123.456.789-01");
+	});
+	(0,__vite_ssr_import_1__.it)("accepts only configured email domains", () => {
+		(0,__vite_ssr_import_1__.expect)(emailEhPermitido("pessoa@gmail.com")).toBe(true);
+		(0,__vite_ssr_import_1__.expect)(emailEhPermitido("pessoa@dominio-inexistente.test")).toBe(false);
+	});
+	(0,__vite_ssr_import_1__.it)("keeps the existing empty-date behavior and validates month range", () => {
+		(0,__vite_ssr_import_1__.expect)(mesNascimentoValido("")).toBe(true);
+		(0,__vite_ssr_import_1__.expect)(mesNascimentoValido("2000-12-01")).toBe(true);
+	});
+});
+//# debugId=6840a351-4cfd-5325-835d-c356c86c5508
+//# sourceMappingURL=spec-app-core-utils-regras-formulario.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2VkdWFyL0RvY3VtZW50cy9BZ2VuZGFGYWNpbC9hZ2VuZGFmYWNpbC9hbmd1bGFyL3NyYy9hcHAvY29yZS91dGlscy9yZWdyYXMtZm9ybXVsYXJpby5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1DR1pCVjZCRC5qcyIsIi9ub2RlX21vZHVsZXMvdml0ZXN0L2Rpc3QvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;;;;;ACAA,IAAM,4BAA+C;CACnD;CAAa;CAAe;CAAe;CAAc;CACzD;CAAY;CAAkB;CAAW;CAAgB;CACzD;CAAa;CAAa;CAAY;CAAW;AACnD;AAEO,SAAS,iBAAiB,OAAuB;CACtD,MAAM,UAAU,MAAM,QAAQ,OAAO,EAAE,EAAE,MAAM,GAAG,EAAE;CACpD,OAAO,QACJ,QAAQ,gBAAgB,SAAS,EACjC,QAAQ,eAAe,OAAO;AACnC;AAEO,SAAS,YAAY,OAAuB;CACjD,MAAM,UAAU,MAAM,QAAQ,OAAO,EAAE,EAAE,MAAM,GAAG,EAAE;CACpD,OAAO,QACJ,QAAQ,gBAAgB,OAAO,EAC/B,QAAQ,eAAe,OAAO,EAC9B,QAAQ,qBAAqB,OAAO;AACzC;AAEO,SAAS,iBAAiB,OAAwB;CACvD,MAAM,UAAU,MAAM,MAAM,GAAG,EAAE,EAAC,EAAG,YAAY;CACjD,OAAO,YAAY,UAAa,0BAA0B,SAAS,OAAO;AAC5E;AAEO,SAAS,oBAAoB,MAAuB;CACzD,IAAI,CAAC,MAAM;EACT,OAAO;CACT;CAEA,MAAM,MAAM,IAAI,KAAK,IAAI,EAAE,SAAS,IAAI;CACxC,OAAO,OAAO;AAChB;;AD9BA,mCAAS,8BAA8B;CACrC,6BAAG,sEAAsE;EACvE,iCAAO,iBAAiB,aAAa,CAAC,EAAE,KAAK,iBAAiB;EAC9D,iCAAO,iBAAiB,eAAe,CAAC,EAAE,KAAK,iBAAiB;CAClE,CAAC;CAED,6BAAG,gDAAgD;EACjD,iCAAO,YAAY,aAAa,CAAC,EAAE,KAAK,gBAAgB;EACxD,iCAAO,YAAY,cAAc,CAAC,EAAE,KAAK,gBAAgB;CAC3D,CAAC;CAED,6BAAG,+CAA+C;EAChD,iCAAO,iBAAiB,kBAAkB,CAAC,EAAE,KAAK,IAAI;EACtD,iCAAO,iBAAiB,iCAAiC,CAAC,EAAE,KAAK,KAAK;CACxE,CAAC;CAED,6BAAG,0EAA0E;EAC3E,iCAAO,oBAAoB,EAAE,CAAC,EAAE,KAAK,IAAI;EACzC,iCAAO,oBAAoB,YAAY,CAAC,EAAE,KAAK,IAAI;CACrD,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["regras-formulario.spec.ts","regras-formulario.ts"],"sourcesContent":["import { describe, expect, it } from 'vitest';\r\nimport { emailEhPermitido, formatarCpf, formatarTelefone, mesNascimentoValido } from './regras-formulario';\r\n\r\ndescribe('regras de formulário', () => {\r\n  it('formats Brazilian phone numbers and limits them to 11 digits', () => {\r\n    expect(formatarTelefone('11987654321')).toBe('(11) 98765-4321');\r\n    expect(formatarTelefone('1198765432199')).toBe('(11) 98765-4321');\r\n  });\r\n\r\n  it('formats CPF and limits it to 11 digits', () => {\r\n    expect(formatarCpf('12345678901')).toBe('123.456.789-01');\r\n    expect(formatarCpf('123456789012')).toBe('123.456.789-01');\r\n  });\r\n\r\n  it('accepts only configured email domains', () => {\r\n    expect(emailEhPermitido('pessoa@gmail.com')).toBe(true);\r\n    expect(emailEhPermitido('pessoa@dominio-inexistente.test')).toBe(false);\r\n  });\r\n\r\n  it('keeps the existing empty-date behavior and validates month range', () => {\r\n    expect(mesNascimentoValido('')).toBe(true);\r\n    expect(mesNascimentoValido('2000-12-01')).toBe(true);\r\n  });\r\n});\r\n","const DOMINIOS_EMAIL_PERMITIDOS: readonly string[] = [\r\n  'gmail.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'yahoo.com',\r\n  'mail.com', 'protonmail.com', 'aol.com', 'terra.com.br', 'uol.com.br',\r\n  'ig.com.br', 'globo.com', 'live.com', 'msn.com', 'ymail.com',\r\n];\r\n\r\nexport function formatarTelefone(valor: string): string {\r\n  const digitos = valor.replace(/\\D/g, '').slice(0, 11);\r\n  return digitos\r\n    .replace(/^(\\d{2})(\\d)/, '($1) $2')\r\n    .replace(/(\\d{5})(\\d)/, '$1-$2');\r\n}\r\n\r\nexport function formatarCpf(valor: string): string {\r\n  const digitos = valor.replace(/\\D/g, '').slice(0, 11);\r\n  return digitos\r\n    .replace(/^(\\d{3})(\\d)/, '$1.$2')\r\n    .replace(/(\\d{3})(\\d)/, '$1.$2')\r\n    .replace(/(\\d{3})(\\d{1,2})$/, '$1-$2');\r\n}\r\n\r\nexport function emailEhPermitido(email: string): boolean {\r\n  const dominio = email.split('@')[1]?.toLowerCase();\r\n  return dominio !== undefined && DOMINIOS_EMAIL_PERMITIDOS.includes(dominio);\r\n}\r\n\r\nexport function mesNascimentoValido(data: string): boolean {\r\n  if (!data) {\r\n    return true;\r\n  }\r\n\r\n  const mes = new Date(data).getMonth() + 1;\r\n  return mes <= 12;\r\n}\r\n"],"file":"/src/app/core/utils/regras-formulario.spec.ts"}

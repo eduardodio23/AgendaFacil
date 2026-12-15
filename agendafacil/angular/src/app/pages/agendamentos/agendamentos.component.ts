@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CurrencyPipe } from '@angular/common';
@@ -6,6 +6,7 @@ import type { RequisicaoCriarAgendamento } from '../../core/models/requisicoes-a
 import type { Servico } from '../../core/models/servico.model';
 import { AgendamentoService } from '../../core/services/agendamento.service';
 import { ServicoService } from '../../core/services/servico.service';
+import { formatarDataBrasileira, formatarMesBrasileiro, obterDiasCalendario } from '../../core/utils/calendario';
 import { obterMensagemErro } from '../../core/utils/mensagem-erro';
 
 @Component({
@@ -29,6 +30,17 @@ export class AgendamentosComponent implements OnInit {
     const dia = String(data.getDate()).padStart(2, '0');
     return `${data.getFullYear()}-${mes}-${dia}`;
   })();
+  readonly diasDaSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  readonly calendarioAberto = signal(false);
+  private readonly mesInicial = {
+    ano: Number(this.hoje.slice(0, 4)),
+    mes: Number(this.hoje.slice(5, 7)),
+  };
+  readonly mesVisivel = signal(this.mesInicial);
+  readonly diasCalendario = computed(() => {
+    const { ano, mes } = this.mesVisivel();
+    return obterDiasCalendario(ano, mes);
+  });
   readonly erro = signal('');
   readonly carregando = signal(false);
   readonly carregandoCatalogo = signal(true);
@@ -45,6 +57,65 @@ export class AgendamentosComponent implements OnInit {
   get servicoSelecionado(): Servico | null {
     const id = Number(this.formulario.controls.servicoId.value);
     return this.servicos().find((servico) => servico.id === id) ?? null;
+  }
+
+  get dataBrasileira(): string {
+    return formatarDataBrasileira(this.formulario.controls.data.value);
+  }
+
+  get tituloMes(): string {
+    const { ano, mes } = this.mesVisivel();
+    return formatarMesBrasileiro(ano, mes);
+  }
+
+  get mesAnteriorDesabilitado(): boolean {
+    const { ano, mes } = this.mesVisivel();
+    const anoAtual = this.mesInicial.ano;
+    const mesAtual = this.mesInicial.mes;
+    return ano < anoAtual || (ano === anoAtual && mes <= mesAtual);
+  }
+
+  alternarCalendario(): void {
+    if (this.calendarioAberto()) {
+      this.calendarioAberto.set(false);
+      return;
+    }
+
+    const dataSelecionada = this.formulario.controls.data.value || this.hoje;
+    this.mesVisivel.set({
+      ano: Number(dataSelecionada.slice(0, 4)),
+      mes: Number(dataSelecionada.slice(5, 7)),
+    });
+    this.calendarioAberto.set(true);
+  }
+
+  fecharCalendario(): void {
+    this.calendarioAberto.set(false);
+  }
+
+  mudarMes(deslocamento: number): void {
+    const { ano, mes } = this.mesVisivel();
+    const novoMes = new Date(ano, mes - 1 + deslocamento, 1);
+    this.mesVisivel.set({ ano: novoMes.getFullYear(), mes: novoMes.getMonth() + 1 });
+  }
+
+  selecionarData(data: string): void {
+    if (data < this.hoje) {
+      return;
+    }
+
+    this.formulario.controls.data.setValue(data);
+    this.calendarioAberto.set(false);
+  }
+
+  formatarDataAcessivel(data: string): string {
+    const [ano, mes, dia] = data.split('-').map(Number);
+    return new Date(ano, mes - 1, dia).toLocaleDateString('pt-BR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
   }
 
   ngOnInit(): void {

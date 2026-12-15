@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/guards/auth.guard';
+import { authGuard, barberGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -33,6 +33,12 @@ export const routes: Routes = [
 		path: 'meus-agendamentos',
 		canActivate: [authGuard],
 		loadComponent: () => import('./pages/meus-agendamentos/meus-agendamentos.component').then((module) => module.MeusAgendamentosComponent),
+	},
+	{
+		path: 'painel-barbeiro',
+		canActivate: [barberGuard],
+		loadComponent: () => import('./pages/painel-barbeiro/painel-barbeiro.component')
+			.then((module) => module.PainelBarbeiroComponent),
 	},
 	{
 		path: 'sobrenos',

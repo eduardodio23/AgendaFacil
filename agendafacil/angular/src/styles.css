@@ -97,3 +97,125 @@ ul {
   color: #ff7b7b;
   font-size: 14px;
 }
+
+.seletor-data {
+  position: relative;
+}
+
+.seletor-data-acionador {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid #2f2f2f;
+  border-radius: 10px;
+  background-color: #151515;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.seletor-data-acionador:focus-visible,
+.calendario-cabecalho button:focus-visible,
+.calendario-dia:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+.seletor-data-acionador svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #d4af37;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.calendario-popover {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(320px, calc(100vw - 48px));
+  padding: 14px;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  background: #171717;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+.calendario-cabecalho {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #f1d78d;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.calendario-cabecalho button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.calendario-cabecalho button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.calendario-grade {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendario-dia-semana {
+  padding: 6px 0;
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendario-dia,
+.calendario-espaco {
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.calendario-dia {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.calendario-dia:hover:not(:disabled) {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.calendario-dia.selecionado {
+  background: #d4af37;
+  color: #111;
+  font-weight: 700;
+}
+
+.calendario-dia:disabled {
+  color: #666;
+  cursor: not-allowed;
+}

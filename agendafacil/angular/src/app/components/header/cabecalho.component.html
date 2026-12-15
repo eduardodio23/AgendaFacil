@@ -6,9 +6,13 @@
   <nav aria-label="Navegação principal">
     <ul>
       @if (autenticacao.usuarioLogado()) {
-        <li><a routerLink="/paginaprincipal" routerLinkActive="active">Início</a></li>
-        <li><a routerLink="/agendamentos" routerLinkActive="active">Agendamentos</a></li>
-        <li><a routerLink="/meus-agendamentos" routerLinkActive="active">Meus Agendamentos</a></li>
+        @if (autenticacao.ehBarbeiro()) {
+          <li><a routerLink="/painel-barbeiro" routerLinkActive="active">Painel de gestão</a></li>
+        } @else {
+          <li><a routerLink="/paginaprincipal" routerLinkActive="active">Início</a></li>
+          <li><a routerLink="/agendamentos" routerLinkActive="active">Agendamentos</a></li>
+          <li><a routerLink="/meus-agendamentos" routerLinkActive="active">Meus Agendamentos</a></li>
+        }
         <li><a routerLink="/sobrenos" routerLinkActive="active">Sobre Nós</a></li>
         <li><button type="button" class="logout-button" (click)="sair()">Sair</button></li>
       } @else {

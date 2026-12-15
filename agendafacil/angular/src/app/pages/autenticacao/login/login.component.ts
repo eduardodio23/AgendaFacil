@@ -25,7 +25,7 @@ export class LoginComponent {
 
   constructor() {
     if (this.autenticacao.estaLogado()) {
-      void this.roteador.navigateByUrl('/paginaprincipal');
+      this.redirecionarPorPerfil();
     }
   }
 
@@ -40,7 +40,7 @@ export class LoginComponent {
     this.enviando.set(true);
     this.autenticacao.login(this.formulario.getRawValue()).subscribe({
       next: () => {
-        void this.roteador.navigateByUrl('/paginaprincipal');
+        this.redirecionarPorPerfil();
       },
       error: (erro: unknown) => {
         this.erro.set(obterMensagemErro(erro, 'Falha ao autenticar.'));
@@ -48,5 +48,11 @@ export class LoginComponent {
       },
       complete: () => this.enviando.set(false),
     });
+  }
+
+  private redirecionarPorPerfil(): void {
+    void this.roteador.navigateByUrl(
+      this.autenticacao.ehBarbeiro() ? '/painel-barbeiro' : '/paginaprincipal',
+    );
   }
 }

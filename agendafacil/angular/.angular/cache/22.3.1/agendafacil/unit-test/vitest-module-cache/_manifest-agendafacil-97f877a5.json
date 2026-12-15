@@ -1,0 +1,30 @@
+{
+  "name": "agendafacil",
+  "root": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/angular",
+  "modules": {
+    "client": {
+      "/polyfills.js": "e854a9316eeca87925f916ec1628ef3326c991b7",
+      "/init-compiler.js": "9b10e6613a583ceddecfdaf983ef300df8c622d0",
+      "/init-testbed.js": "9c8860f3c4dbf68a8db5d3074ad2c8bae8da9d2e",
+      "/chunk-CGZBV6BD.js": "8e96f182f5c1fdea399733e6f4ed9e40a28dc613",
+      "/vitest-mock-patch.js": "62f425529ded2ec9ff61e60c4d9562918c8f7b3c",
+      "/src/app/core/services/auth.service.spec.ts": "1240afcbace44883fdfb7ce7710621388d0d2928",
+      "/src/app/core/utils/regras-formulario.spec.ts": "c4fcb8068135b5259ddd07a469794c7017d0374a",
+      "/src/app/core/utils/calendario.spec.ts": "b7a2a64af9b72ceea62ab857137f6a34f221caa7"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/zone.js/fesm2015/zone.js": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/zone.js/fesm2015/zone.js",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/zone.js/fesm2015/zone-testing.js": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/zone.js/fesm2015/zone-testing.js",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/core/fesm2022/core.mjs",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/common.mjs",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/http.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/http.mjs",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/http-testing.mjs": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/http-testing.mjs",
+      "/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/rxjs/dist/cjs/index.js": "C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/rxjs/dist/cjs/index.js"
+    }
+  }
+}

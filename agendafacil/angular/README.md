@@ -27,11 +27,11 @@ npm run build
 npm test
 ```
 
-## URL da API
+## URL da API e idioma
 
-A URL padrão local é `http://localhost:8081/api`; a porta 8080 fica reservada ao frontend. Para outro endereço de API, atualize `apiUrl` em `src/environments/environment.ts` e `src/environments/environment.production.ts`.
+A URL padrão local é `http://localhost:8081/api`; o backend Spring Boot usa a porta 8081 e permite a origem `http://localhost:8080`, reservada ao frontend. Para outro endereço de API, atualize `apiUrl` em `src/environments/environment.ts` e `src/environments/environment.production.ts`. Antes do deploy, configure em `environment.production.ts` a URL pública HTTPS do backend.
 
-O backend Express que também existe neste repositório não implementa esse contrato; as chamadas reais dependem de uma instância Spring Boot disponível nessa URL.
+O backend correspondente a este frontend é o projeto Spring Boot em `agendafacilbackend (1)/agendafacilbackend`. Configure `CORS_ALLOWED_ORIGINS` no backend com a origem exata do frontend. A tela de agendamento usa um calendário em português brasileiro e exibe datas como `dd/MM/aaaa`, convertendo-as para ISO ao chamar a API.
 
 ## Estado da migração
 

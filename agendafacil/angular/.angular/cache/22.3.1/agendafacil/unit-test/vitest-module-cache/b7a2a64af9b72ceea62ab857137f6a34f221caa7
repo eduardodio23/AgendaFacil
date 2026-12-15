@@ -1,0 +1,71 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/vitest/dist/index.js", {"importedNames":["describe","expect","it"]});
+
+// src/app/core/utils/calendario.spec.ts
+
+// src/app/core/utils/calendario.ts
+function formatarDataBrasileira(dataIso) {
+	const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dataIso);
+	if (!partes) {
+		return "";
+	};
+	return `${partes[3]}/${partes[2]}/${partes[1]}`;
+}
+function converterDataBrasileiraParaIso(dataBrasileira) {
+	const partes = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dataBrasileira);
+	if (!partes) {
+		return null;
+	};
+	const dia = Number(partes[1]);
+	const mes = Number(partes[2]);
+	const ano = Number(partes[3]);
+	const data = new Date(ano, mes - 1, dia);
+	if (data.getFullYear() !== ano || data.getMonth() !== mes - 1 || data.getDate() !== dia) {
+		return null;
+	};
+	return `${partes[3]}-${partes[2]}-${partes[1]}`;
+}
+function formatarMesBrasileiro(ano, mes) {
+	return new Intl.DateTimeFormat("pt-BR", {
+		month: "long",
+		year: "numeric"
+	}).format(new Date(ano, mes - 1, 1));
+}
+function obterDiasCalendario(ano, mes) {
+	const primeiroDiaDaSemana = new Date(ano, mes - 1, 1).getDay();
+	const quantidadeDeDias = new Date(ano, mes, 0).getDate();
+	const espacosVazios = Array.from({ length: primeiroDiaDaSemana }, () => null);
+	const dias = Array.from({ length: quantidadeDeDias }, (_, indice) => ({
+		data: `${ano}-${String(mes).padStart(2, "0")}-${String(indice + 1).padStart(2, "0")}`,
+		numero: indice + 1
+	}));
+	return [...espacosVazios, ...dias];
+}
+// src/app/core/utils/calendario.spec.ts
+(0,__vite_ssr_import_1__.describe)("calendário em português brasileiro", () => {
+	(0,__vite_ssr_import_1__.it)("formata datas no padrão dia/mês/ano", () => {
+		(0,__vite_ssr_import_1__.expect)(formatarDataBrasileira("2026-12-14")).toBe("14/12/2026");
+		(0,__vite_ssr_import_1__.expect)(formatarDataBrasileira("")).toBe("");
+	});
+	(0,__vite_ssr_import_1__.it)("converte datas brasileiras válidas para ISO e rejeita datas impossíveis", () => {
+		(0,__vite_ssr_import_1__.expect)(converterDataBrasileiraParaIso("14/12/2026")).toBe("2026-12-14");
+		(0,__vite_ssr_import_1__.expect)(converterDataBrasileiraParaIso("31/02/2026")).toBeNull();
+	});
+	(0,__vite_ssr_import_1__.it)("exibe o mês e o ano em português", () => {
+		(0,__vite_ssr_import_1__.expect)(formatarMesBrasileiro(2026, 12)).toBe("dezembro de 2026");
+	});
+	(0,__vite_ssr_import_1__.it)("alinha os dias ao primeiro dia da semana e respeita a duração do mês", () => {
+		const dias = obterDiasCalendario(2026, 12);
+		(0,__vite_ssr_import_1__.expect)(dias.slice(0, 2)).toEqual([null, null]);
+		(0,__vite_ssr_import_1__.expect)(dias.filter((dia) => dia !== null)).toHaveLength(31);
+		(0,__vite_ssr_import_1__.expect)(dias.at(-1)).toEqual({
+			data: "2026-12-31",
+			numero: 31
+		});
+	});
+});
+//# debugId=02621eab-2a6d-5334-914b-587e2a6cd6fe
+//# sourceMappingURL=spec-app-core-utils-calendario.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2VkdWFyL0RvY3VtZW50cy9BZ2VuZGFGYWNpbC9hZ2VuZGFmYWNpbC9hbmd1bGFyL3NyYy9hcHAvY29yZS91dGlscy9jYWxlbmRhcmlvLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCJdLFtdLFsiNyIsIjgiXSx7fSwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy92aXRlc3QvZGlzdC9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;;;;;ACKO,SAAS,uBAAuB,SAAyB;CAC9D,MAAM,SAAS,4BAA4B,KAAK,OAAO;CACvD,IAAI,CAAC,QAAQ;EACX,OAAO;CACT;CAEA,OAAO,GAAG,OAAO,GAAE,GAAI,OAAO,GAAE,GAAI,OAAO;AAC7C;AAEO,SAAS,+BAA+B,gBAAuC;CACpF,MAAM,SAAS,8BAA8B,KAAK,cAAc;CAChE,IAAI,CAAC,QAAQ;EACX,OAAO;CACT;CAEA,MAAM,MAAM,OAAO,OAAO,EAAE;CAC5B,MAAM,MAAM,OAAO,OAAO,EAAE;CAC5B,MAAM,MAAM,OAAO,OAAO,EAAE;CAC5B,MAAM,OAAO,IAAI,KAAK,KAAK,MAAM,GAAG,GAAG;CACvC,IAAI,KAAK,YAAY,MAAM,OAAO,KAAK,SAAS,MAAM,MAAM,KAAK,KAAK,QAAQ,MAAM,KAAK;EACvF,OAAO;CACT;CAEA,OAAO,GAAG,OAAO,GAAE,GAAI,OAAO,GAAE,GAAI,OAAO;AAC7C;AAEO,SAAS,sBAAsB,KAAa,KAAqB;CACtE,OAAO,IAAI,KAAK,eAAe,SAAS;EAAE,OAAO;EAAQ,MAAM;CAAU,CAAC,EACvE,OAAO,IAAI,KAAK,KAAK,MAAM,GAAG,CAAC,CAAC;AACrC;AAEO,SAAS,oBAAoB,KAAa,KAAuC;CACtF,MAAM,sBAAsB,IAAI,KAAK,KAAK,MAAM,GAAG,CAAC,EAAE,OAAO;CAC7D,MAAM,mBAAmB,IAAI,KAAK,KAAK,KAAK,CAAC,EAAE,QAAQ;CACvD,MAAM,gBAAgB,MAAM,KAAK,EAAE,QAAQ,oBAAoB,SAAS,IAAI;CAC5E,MAAM,OAAO,MAAM,KAAK,EAAE,QAAQ,iBAAiB,IAAI,GAAG,YAAY;EACpE,MAAM,GAAG,IAAG,GAAI,OAAO,GAAG,EAAE,SAAS,GAAG,GAAG,EAAC,GAAI,OAAO,SAAS,CAAC,EAAE,SAAS,GAAG,GAAG;EAClF,QAAQ,SAAS;CACnB,EAAE;CAEF,OAAO,CAAC,GAAG,eAAe,GAAG,IAAI;AACnC;;ADtCA,mCAAS,4CAA4C;CACnD,6BAAG,6CAA6C;EAC9C,iCAAO,uBAAuB,YAAY,CAAC,EAAE,KAAK,YAAY;EAC9D,iCAAO,uBAAuB,EAAE,CAAC,EAAE,KAAK,EAAE;CAC5C,CAAC;CAED,6BAAG,iFAAiF;EAClF,iCAAO,+BAA+B,YAAY,CAAC,EAAE,KAAK,YAAY;EACtE,iCAAO,+BAA+B,YAAY,CAAC,EAAE,SAAS;CAChE,CAAC;CAED,6BAAG,0CAA0C;EAC3C,iCAAO,sBAAsB,MAAM,EAAE,CAAC,EAAE,KAAK,kBAAkB;CACjE,CAAC;CAED,6BAAG,8EAA8E;EAC/E,MAAM,OAAO,oBAAoB,MAAM,EAAE;EAEzC,iCAAO,KAAK,MAAM,GAAG,CAAC,CAAC,EAAE,QAAQ,CAAC,MAAM,IAAI,CAAC;EAC7C,iCAAO,KAAK,QAAQ,QAAQ,QAAQ,IAAI,CAAC,EAAE,aAAa,EAAE;EAC1D,iCAAO,KAAK,GAAG,EAAE,CAAC,EAAE,QAAQ;GAAE,MAAM;GAAc,QAAQ;EAAG,CAAC;CAChE,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["calendario.spec.ts","calendario.ts"],"sourcesContent":["import { describe, expect, it } from 'vitest';\r\nimport {\r\n  converterDataBrasileiraParaIso,\r\n  formatarDataBrasileira,\r\n  formatarMesBrasileiro,\r\n  obterDiasCalendario,\r\n} from './calendario';\r\n\r\ndescribe('calendário em português brasileiro', () => {\r\n  it('formata datas no padrão dia/mês/ano', () => {\r\n    expect(formatarDataBrasileira('2026-12-14')).toBe('14/12/2026');\r\n    expect(formatarDataBrasileira('')).toBe('');\r\n  });\r\n\r\n  it('converte datas brasileiras válidas para ISO e rejeita datas impossíveis', () => {\r\n    expect(converterDataBrasileiraParaIso('14/12/2026')).toBe('2026-12-14');\r\n    expect(converterDataBrasileiraParaIso('31/02/2026')).toBeNull();\r\n  });\r\n\r\n  it('exibe o mês e o ano em português', () => {\r\n    expect(formatarMesBrasileiro(2026, 12)).toBe('dezembro de 2026');\r\n  });\r\n\r\n  it('alinha os dias ao primeiro dia da semana e respeita a duração do mês', () => {\r\n    const dias = obterDiasCalendario(2026, 12);\r\n\r\n    expect(dias.slice(0, 2)).toEqual([null, null]);\r\n    expect(dias.filter((dia) => dia !== null)).toHaveLength(31);\r\n    expect(dias.at(-1)).toEqual({ data: '2026-12-31', numero: 31 });\r\n  });\r\n});\r\n","export interface DiaCalendario {\r\n  data: string;\r\n  numero: number;\r\n}\r\n\r\nexport function formatarDataBrasileira(dataIso: string): string {\r\n  const partes = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(dataIso);\r\n  if (!partes) {\r\n    return '';\r\n  }\r\n\r\n  return `${partes[3]}/${partes[2]}/${partes[1]}`;\r\n}\r\n\r\nexport function converterDataBrasileiraParaIso(dataBrasileira: string): string | null {\r\n  const partes = /^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/.exec(dataBrasileira);\r\n  if (!partes) {\r\n    return null;\r\n  }\r\n\r\n  const dia = Number(partes[1]);\r\n  const mes = Number(partes[2]);\r\n  const ano = Number(partes[3]);\r\n  const data = new Date(ano, mes - 1, dia);\r\n  if (data.getFullYear() !== ano || data.getMonth() !== mes - 1 || data.getDate() !== dia) {\r\n    return null;\r\n  }\r\n\r\n  return `${partes[3]}-${partes[2]}-${partes[1]}`;\r\n}\r\n\r\nexport function formatarMesBrasileiro(ano: number, mes: number): string {\r\n  return new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })\r\n    .format(new Date(ano, mes - 1, 1));\r\n}\r\n\r\nexport function obterDiasCalendario(ano: number, mes: number): (DiaCalendario | null)[] {\r\n  const primeiroDiaDaSemana = new Date(ano, mes - 1, 1).getDay();\r\n  const quantidadeDeDias = new Date(ano, mes, 0).getDate();\r\n  const espacosVazios = Array.from({ length: primeiroDiaDaSemana }, () => null);\r\n  const dias = Array.from({ length: quantidadeDeDias }, (_, indice) => ({\r\n    data: `${ano}-${String(mes).padStart(2, '0')}-${String(indice + 1).padStart(2, '0')}`,\r\n    numero: indice + 1,\r\n  }));\r\n\r\n  return [...espacosVazios, ...dias];\r\n}\r\n"],"file":"/src/app/core/utils/calendario.spec.ts"}

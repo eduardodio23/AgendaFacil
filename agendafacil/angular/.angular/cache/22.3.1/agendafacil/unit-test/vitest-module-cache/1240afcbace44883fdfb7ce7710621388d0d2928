@@ -1,0 +1,196 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["provideHttpClientTesting","HttpTestingController"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/vitest/dist/index.js", {"importedNames":["afterEach","beforeEach","describe","expect","it"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["computed","Injectable","inject","signal"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["tap"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/@fs/C:/Users/eduar/Documents/AgendaFacil/agendafacil/node_modules/@angular/core/fesm2022/core.mjs");
+
+// src/app/core/services/auth.service.spec.ts
+
+
+
+
+// src/app/core/services/auth.service.ts
+
+
+
+// src/environments/environment.ts
+var environment = {
+	production: false,
+	apiUrl: "http://localhost:8081/api"
+};
+// src/app/core/services/auth.service.ts
+
+var TOKEN_STORAGE_KEY = "agendafacil_token";
+var USUARIO_STORAGE_KEY = "agendafacil_usuario";
+var PERFIS_VALIDOS = [
+	"CLIENTE",
+	"BARBEIRO",
+	"ADMIN"
+];
+var AuthService = class _AuthService {
+	constructor() {
+		this.http = (0,__vite_ssr_import_6__.inject)((0,__vite_ssr_import_5__.HttpClient));
+		this.apiUrl = environment.apiUrl.replace(/\/+$/, "");
+		this.token = (0,__vite_ssr_import_6__.signal)(this.lerToken(), ...ngDevMode ? [{ debugName: "token" }] : 
+		/* istanbul ignore next */
+		[]);
+		this.usuario = (0,__vite_ssr_import_6__.signal)(this.lerUsuario(), ...ngDevMode ? [{ debugName: "usuario" }] : 
+		/* istanbul ignore next */
+		[]);
+		this.usuarioAtual = this.usuario.asReadonly();
+		this.autenticado = (0,__vite_ssr_import_6__.computed)(() => this.estaLogado(), ...ngDevMode ? [{ debugName: "autenticado" }] : 
+		/* istanbul ignore next */
+		[]);
+	}
+	login(credenciais) {
+		return this.http.post(`${this.apiUrl}/auth/login`, credenciais).pipe((0,__vite_ssr_import_7__.tap)((resposta) => this.salvarSessao(resposta)));
+	}
+	cadastrar(dados) {
+		return this.http.post(`${this.apiUrl}/auth/register`, dados).pipe((0,__vite_ssr_import_7__.tap)((resposta) => this.salvarSessao(resposta)));
+	}
+	esqueciSenha(email) {
+		return this.http.post(`${this.apiUrl}/auth/esqueci-senha`, { email });
+	}
+	resetarSenha(token, novaSenha) {
+		return this.http.post(`${this.apiUrl}/auth/reset-senha`, {
+			token,
+			novaSenha
+		});
+	}
+	logout() {
+		this.token.set(null);
+		this.usuario.set(null);
+		globalThis.localStorage.removeItem(TOKEN_STORAGE_KEY);
+		globalThis.localStorage.removeItem(USUARIO_STORAGE_KEY);
+	}
+	usuarioLogado() {
+		return this.usuario();
+	}
+	estaLogado() {
+		return this.token() !== null && this.usuario() !== null;
+	}
+	ehBarbeiro() {
+		const perfil = this.usuario()?.perfil;
+		return perfil === "BARBEIRO" || perfil === "ADMIN";
+	}
+	tokenAtual() {
+		return this.token();
+	}
+	salvarSessao(resposta) {
+		this.token.set(resposta.token);
+		this.usuario.set(resposta.usuario);
+		globalThis.localStorage.setItem(TOKEN_STORAGE_KEY, resposta.token);
+		globalThis.localStorage.setItem(USUARIO_STORAGE_KEY, JSON.stringify(resposta.usuario));
+	}
+	lerToken() {
+		return globalThis.localStorage.getItem(TOKEN_STORAGE_KEY);
+	}
+	lerUsuario() {
+		const valor = globalThis.localStorage.getItem(USUARIO_STORAGE_KEY);
+		if (!valor) {
+			return null;
+		};
+		try {
+			const usuario = JSON.parse(valor);
+			if (this.ehUsuario(usuario)) {
+				return usuario;
+			}
+		} catch (e) {
+			globalThis.localStorage.removeItem(USUARIO_STORAGE_KEY);
+		};
+		return null;
+	}
+	ehUsuario(valor) {
+		if (typeof valor !== "object" || valor === null) {
+			return false;
+		};
+		const candidato = valor;
+		return typeof candidato["id"] === "number" && typeof candidato["nome"] === "string" && typeof candidato["email"] === "string" && PERFIS_VALIDOS.includes(candidato["perfil"]);
+	}
+	static {
+		this.ɵfac = function AuthService_Factory(__ngFactoryType__) {
+			return new (__ngFactoryType__ || _AuthService)();
+		};
+	}
+	static {
+		this.ɵprov = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineInjectable({
+			token: _AuthService,
+			factory: _AuthService.ɵfac,
+			providedIn: "root"
+		});
+	}
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(AuthService, [{
+		type: __vite_ssr_import_6__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// src/app/core/services/auth.service.spec.ts
+var usuarioExemplo = {
+	id: 7,
+	nome: "Cliente de Teste",
+	email: "cliente@gmail.com",
+	telefone: "(11) 98765-4321",
+	perfil: "CLIENTE"
+};
+(0,__vite_ssr_import_4__.describe)("AuthService", () => {
+	let requisicoes;
+	(0,__vite_ssr_import_4__.beforeEach)(() => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_1__.provideHttpClient)(), (0,__vite_ssr_import_2__.provideHttpClientTesting)()] });
+		requisicoes = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_2__.HttpTestingController));
+	});
+	(0,__vite_ssr_import_4__.afterEach)(() => {
+		requisicoes.verify();
+		localStorage.clear();
+		__vite_ssr_import_3__.TestBed.resetTestingModule();
+	});
+	(0,__vite_ssr_import_4__.it)("inicia sem autenticação quando não há sessão armazenada", () => {
+		const autenticacao = __vite_ssr_import_3__.TestBed.inject(AuthService);
+		(0,__vite_ssr_import_4__.expect)(autenticacao.usuarioLogado()).toBeNull();
+		(0,__vite_ssr_import_4__.expect)(autenticacao.estaLogado()).toBe(false);
+	});
+	(0,__vite_ssr_import_4__.it)("armazena a resposta de login e remove a sessão ao sair", () => {
+		const autenticacao = __vite_ssr_import_3__.TestBed.inject(AuthService);
+		const resposta = {
+			token: "token-teste",
+			tipo: "Bearer",
+			usuario: usuarioExemplo
+		};
+		autenticacao.login({
+			email: usuarioExemplo.email,
+			senha: "senha-segura"
+		}).subscribe();
+		requisicoes.expectOne("http://localhost:8081/api/auth/login").flush(resposta);
+		(0,__vite_ssr_import_4__.expect)(autenticacao.usuarioLogado()).toEqual(usuarioExemplo);
+		(0,__vite_ssr_import_4__.expect)(autenticacao.estaLogado()).toBe(true);
+		(0,__vite_ssr_import_4__.expect)(localStorage.getItem("agendafacil_token")).toBe("token-teste");
+		(0,__vite_ssr_import_4__.expect)(localStorage.getItem("agendafacil_usuario")).toBe(JSON.stringify(usuarioExemplo));
+		autenticacao.logout();
+		(0,__vite_ssr_import_4__.expect)(autenticacao.usuarioLogado()).toBeNull();
+		(0,__vite_ssr_import_4__.expect)(localStorage.getItem("agendafacil_token")).toBeNull();
+		(0,__vite_ssr_import_4__.expect)(localStorage.getItem("agendafacil_usuario")).toBeNull();
+	});
+	(0,__vite_ssr_import_4__.it)("restaura sessão válida e descarta usuário salvo com JSON inválido", () => {
+		localStorage.setItem("agendafacil_token", "token-salvo");
+		localStorage.setItem("agendafacil_usuario", JSON.stringify(usuarioExemplo));
+		(0,__vite_ssr_import_4__.expect)(__vite_ssr_import_3__.TestBed.inject(AuthService).usuarioLogado()).toEqual(usuarioExemplo);
+		__vite_ssr_import_3__.TestBed.resetTestingModule();
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_1__.provideHttpClient)(), (0,__vite_ssr_import_2__.provideHttpClientTesting)()] });
+		requisicoes = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_2__.HttpTestingController));
+		localStorage.setItem("agendafacil_usuario", "{json inválido");
+		const autenticacao = __vite_ssr_import_3__.TestBed.inject(AuthService);
+		(0,__vite_ssr_import_4__.expect)(autenticacao.usuarioLogado()).toBeNull();
+		(0,__vite_ssr_import_4__.expect)(localStorage.getItem("agendafacil_usuario")).toBeNull();
+		(0,__vite_ssr_import_4__.expect)(autenticacao.estaLogado()).toBe(false);
+	});
+});
+//# debugId=e57c8ef8-f287-5e5d-9bbd-f5f4f36a7534
+//# sourceMappingURL=spec-app-core-services-auth.service.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2VkdWFyL0RvY3VtZW50cy9BZ2VuZGFGYWNpbC9hZ2VuZGFmYWNpbC9hbmd1bGFyL3NyYy9hcHAvY29yZS9zZXJ2aWNlcy9hdXRoLnNlcnZpY2Uuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyJdLHt9LCIvY2h1bmstQ0daQlY2QkQuanMiLCIvQGZzL0M6L1VzZXJzL2VkdWFyL0RvY3VtZW50cy9BZ2VuZGFGYWNpbC9hZ2VuZGFmYWNpbC9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIiwiL0Bmcy9DOi9Vc2Vycy9lZHVhci9Eb2N1bWVudHMvQWdlbmRhRmFjaWwvYWdlbmRhZmFjaWwvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLXRlc3RpbmcubWpzIiwiL0Bmcy9DOi9Vc2Vycy9lZHVhci9Eb2N1bWVudHMvQWdlbmRhRmFjaWwvYWdlbmRhZmFjaWwvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL3ZpdGVzdC9kaXN0L2luZGV4LmpzIiwiL0Bmcy9DOi9Vc2Vycy9lZHVhci9Eb2N1bWVudHMvQWdlbmRhRmFjaWwvYWdlbmRhZmFjaWwvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvQGZzL0M6L1VzZXJzL2VkdWFyL0RvY3VtZW50cy9BZ2VuZGFGYWNpbC9hZ2VuZGFmYWNpbC9ub2RlX21vZHVsZXMvcnhqcy9kaXN0L2Nqcy9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac"],"ignoreList":[],"sources":["auth.service.spec.ts","auth.service.ts","../../../environments/environment.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\r\nimport { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';\r\nimport { TestBed } from '@angular/core/testing';\r\nimport { afterEach, beforeEach, describe, expect, it } from 'vitest';\r\nimport type { RespostaLogin } from '../models/resposta-login.model';\r\nimport type { Usuario } from '../models/usuario.model';\r\nimport { AuthService } from './auth.service';\r\n\r\nconst usuarioExemplo: Usuario = {\r\n  id: 7,\r\n  nome: 'Cliente de Teste',\r\n  email: 'cliente@gmail.com',\r\n  telefone: '(11) 98765-4321',\r\n  perfil: 'CLIENTE',\r\n};\r\n\r\ndescribe('AuthService', () => {\r\n  let requisicoes: HttpTestingController;\r\n\r\n  beforeEach(() => {\r\n    TestBed.configureTestingModule({\r\n      providers: [provideHttpClient(), provideHttpClientTesting()],\r\n    });\r\n    requisicoes = TestBed.inject(HttpTestingController);\r\n  });\r\n\r\n  afterEach(() => {\r\n    requisicoes.verify();\r\n    localStorage.clear();\r\n    TestBed.resetTestingModule();\r\n  });\r\n\r\n  it('inicia sem autenticação quando não há sessão armazenada', () => {\r\n    const autenticacao = TestBed.inject(AuthService);\r\n    expect(autenticacao.usuarioLogado()).toBeNull();\r\n    expect(autenticacao.estaLogado()).toBe(false);\r\n  });\r\n\r\n  it('armazena a resposta de login e remove a sessão ao sair', () => {\r\n    const autenticacao = TestBed.inject(AuthService);\r\n    const resposta: RespostaLogin = { token: 'token-teste', tipo: 'Bearer', usuario: usuarioExemplo };\r\n\r\n    autenticacao.login({ email: usuarioExemplo.email, senha: 'senha-segura' }).subscribe();\r\n    requisicoes.expectOne('http://localhost:8081/api/auth/login').flush(resposta);\r\n\r\n    expect(autenticacao.usuarioLogado()).toEqual(usuarioExemplo);\r\n    expect(autenticacao.estaLogado()).toBe(true);\r\n    expect(localStorage.getItem('agendafacil_token')).toBe('token-teste');\r\n    expect(localStorage.getItem('agendafacil_usuario')).toBe(JSON.stringify(usuarioExemplo));\r\n\r\n    autenticacao.logout();\r\n    expect(autenticacao.usuarioLogado()).toBeNull();\r\n    expect(localStorage.getItem('agendafacil_token')).toBeNull();\r\n    expect(localStorage.getItem('agendafacil_usuario')).toBeNull();\r\n  });\r\n\r\n  it('restaura sessão válida e descarta usuário salvo com JSON inválido', () => {\r\n    localStorage.setItem('agendafacil_token', 'token-salvo');\r\n    localStorage.setItem('agendafacil_usuario', JSON.stringify(usuarioExemplo));\r\n    expect(TestBed.inject(AuthService).usuarioLogado()).toEqual(usuarioExemplo);\r\n\r\n    TestBed.resetTestingModule();\r\n    TestBed.configureTestingModule({\r\n      providers: [provideHttpClient(), provideHttpClientTesting()],\r\n    });\r\n    requisicoes = TestBed.inject(HttpTestingController);\r\n    localStorage.setItem('agendafacil_usuario', '{json inválido');\r\n\r\n    const autenticacao = TestBed.inject(AuthService);\r\n    expect(autenticacao.usuarioLogado()).toBeNull();\r\n    expect(localStorage.getItem('agendafacil_usuario')).toBeNull();\r\n    expect(autenticacao.estaLogado()).toBe(false);\r\n  });\r\n});\r\n","import { HttpClient } from '@angular/common/http';\r\nimport { computed, Injectable, inject, signal } from '@angular/core';\r\nimport { Observable, tap } from 'rxjs';\r\nimport { environment } from '../../../environments/environment';\r\nimport type { CredenciaisLogin, RequisicaoCadastro, RespostaMensagem } from '../models/requisicoes-api.model';\r\nimport type { RespostaLogin } from '../models/resposta-login.model';\r\nimport type { PerfilUsuario, Usuario } from '../models/usuario.model';\r\n\r\nconst TOKEN_STORAGE_KEY = 'agendafacil_token';\r\nconst USUARIO_STORAGE_KEY = 'agendafacil_usuario';\r\nconst PERFIS_VALIDOS: readonly PerfilUsuario[] = ['CLIENTE', 'BARBEIRO', 'ADMIN'];\r\n\r\n@Injectable({ providedIn: 'root' })\r\nexport class AuthService {\r\n  private readonly http = inject(HttpClient);\r\n  private readonly apiUrl = environment.apiUrl.replace(/\\/+$/, '');\r\n  private readonly token = signal(this.lerToken());\r\n  private readonly usuario = signal<Usuario | null>(this.lerUsuario());\r\n\r\n  readonly usuarioAtual = this.usuario.asReadonly();\r\n  readonly autenticado = computed(() => this.estaLogado());\r\n\r\n  login(credenciais: CredenciaisLogin): Observable<RespostaLogin> {\r\n    return this.http.post<RespostaLogin>(`${this.apiUrl}/auth/login`, credenciais).pipe(\r\n      tap((resposta) => this.salvarSessao(resposta)),\r\n    );\r\n  }\r\n\r\n  cadastrar(dados: RequisicaoCadastro): Observable<RespostaLogin> {\r\n    return this.http.post<RespostaLogin>(`${this.apiUrl}/auth/register`, dados).pipe(\r\n      tap((resposta) => this.salvarSessao(resposta)),\r\n    );\r\n  }\r\n\r\n  esqueciSenha(email: string): Observable<RespostaMensagem> {\r\n    return this.http.post<RespostaMensagem>(`${this.apiUrl}/auth/esqueci-senha`, { email });\r\n  }\r\n\r\n  resetarSenha(token: string, novaSenha: string): Observable<RespostaMensagem> {\r\n    return this.http.post<RespostaMensagem>(`${this.apiUrl}/auth/reset-senha`, {\r\n      token,\r\n      novaSenha,\r\n    });\r\n  }\r\n\r\n  logout(): void {\r\n    this.token.set(null);\r\n    this.usuario.set(null);\r\n    globalThis.localStorage.removeItem(TOKEN_STORAGE_KEY);\r\n    globalThis.localStorage.removeItem(USUARIO_STORAGE_KEY);\r\n  }\r\n\r\n  usuarioLogado(): Usuario | null {\r\n    return this.usuario();\r\n  }\r\n\r\n  estaLogado(): boolean {\r\n    return this.token() !== null && this.usuario() !== null;\r\n  }\r\n\r\n  ehBarbeiro(): boolean {\r\n    const perfil = this.usuario()?.perfil;\r\n    return perfil === 'BARBEIRO' || perfil === 'ADMIN';\r\n  }\r\n\r\n  tokenAtual(): string | null {\r\n    return this.token();\r\n  }\r\n\r\n  private salvarSessao(resposta: RespostaLogin): void {\r\n    this.token.set(resposta.token);\r\n    this.usuario.set(resposta.usuario);\r\n    globalThis.localStorage.setItem(TOKEN_STORAGE_KEY, resposta.token);\r\n    globalThis.localStorage.setItem(USUARIO_STORAGE_KEY, JSON.stringify(resposta.usuario));\r\n  }\r\n\r\n  private lerToken(): string | null {\r\n    return globalThis.localStorage.getItem(TOKEN_STORAGE_KEY);\r\n  }\r\n\r\n  private lerUsuario(): Usuario | null {\r\n    const valor = globalThis.localStorage.getItem(USUARIO_STORAGE_KEY);\r\n    if (!valor) {\r\n      return null;\r\n    }\r\n\r\n    try {\r\n      const usuario: unknown = JSON.parse(valor);\r\n      if (this.ehUsuario(usuario)) {\r\n        return usuario;\r\n      }\r\n    } catch {\r\n      globalThis.localStorage.removeItem(USUARIO_STORAGE_KEY);\r\n    }\r\n\r\n    return null;\r\n  }\r\n\r\n  private ehUsuario(valor: unknown): valor is Usuario {\r\n    if (typeof valor !== 'object' || valor === null) {\r\n      return false;\r\n    }\r\n\r\n    const candidato = valor as Record<string, unknown>;\r\n    return typeof candidato['id'] === 'number'\r\n      && typeof candidato['nome'] === 'string'\r\n      && typeof candidato['email'] === 'string'\r\n      && PERFIS_VALIDOS.includes(candidato['perfil'] as PerfilUsuario);\r\n  }\r\n}\r\n","export const environment = {\r\n  production: false,\r\n  apiUrl: 'http://localhost:8081/api',\r\n} as const;\r\n"],"file":"/src/app/core/services/auth.service.spec.ts"}
