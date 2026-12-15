@@ -25,6 +25,6 @@ npm run build
 npm test
 ```
 
-O deploy no Vercel usa o build Angular e publica `angular/dist/agendafacil/browser`. Configure a URL da API em `angular/src/environments/environment.ts` e `environment.production.ts`.
+No Vercel, configure o **Root Directory** como `agendafacil/angular`; o build publica `dist/agendafacil/browser` e o `vercel.json` desse diretório também direciona rotas da aplicação para o Angular. Se usar `agendafacil` como Root Directory, o arquivo `vercel.json` desta pasta publica `angular/dist/agendafacil/browser`. Configure a URL da API em `angular/src/environments/environment.ts` e `environment.production.ts`; em produção ela deve apontar para um backend HTTPS publicado, não para `localhost`.
 
 O código do frontend fica em `angular/`; os comandos e o deploy usam essa aplicação.
